@@ -30,7 +30,6 @@ public class StateMachine<T> where T : Enum
         previousState = currentState;
         currentState = state;
         currentState?.Enter();
-        Debug.Log(currentState.iD);
     }
 
     public void Update()

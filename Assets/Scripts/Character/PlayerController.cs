@@ -35,7 +35,6 @@ public class PlayerController : NetworkBehaviour
     private float _horizontalInput;
     bool _grounded;
     RaycastHit2D _groundHit;
-    private bool _justJumped;
     private bool _jumpBuffered;
     private bool _coyoteTimed;
 
@@ -146,10 +145,7 @@ public class PlayerController : NetworkBehaviour
 
     void OnFixedUpdateIdle()
     {
-        if (!_justJumped)
-        {
-            rb.linearVelocity = Vector2.zero;
-        }
+
     }
 
     #endregion
@@ -158,6 +154,7 @@ public class PlayerController : NetworkBehaviour
     
     void OnEnterWalking()
     {
+
     }
     
     void OnUpdateWalking()
@@ -226,7 +223,8 @@ public class PlayerController : NetworkBehaviour
     {
         if (_grounded || _coyoteTimed)
         {
-            StartCoroutine(JustJumpedCoroutine());
+            stateMachine.ChangeState(PlayerStates.Falling);
+            rb.linearVelocity = Vector3.zero;
             rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
             _coyoteTimed = false;
         }
@@ -235,13 +233,7 @@ public class PlayerController : NetworkBehaviour
             StartCoroutine(JumpBufferingCoroutine());
         }
     }
-
-    IEnumerator JustJumpedCoroutine()
-    {
-        _justJumped = true;
-        yield return new WaitForSeconds(0.2f);
-        _justJumped = false;
-    }
+    
 
     IEnumerator JumpBufferingCoroutine()
     {
