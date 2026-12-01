@@ -74,7 +74,7 @@ namespace UI
         private void UpdateGameState(bool previousValue, bool newValue)
         {
             _timerText.transform.parent.gameObject.SetActive(newValue);
-            ChangeStateGame(newValue);
+            InvokeEvent(new OnGameStateUpdate_EVENT { IsRunning = newValue, });
         }
 
         private void UpdateTimer(float previousValue, float newValue)
@@ -130,18 +130,10 @@ namespace UI
             }
 
             _isGameStarted.Value = state;
-            
-            ABPrint.Print("State " + state, ABColor.White);
-            
-            InvokeEvent(new OnGameStateUpdate_EVENT
-            {
-                IsRunning = state,
-            });
         }
 
         [Rpc(SendTo.Server)]
         private void ResumeGameRpc(bool state) => ChangeStateGame(state);
-        
         #endregion
     }
 }
