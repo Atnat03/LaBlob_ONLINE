@@ -1,0 +1,247 @@
+using System;
+using System.Collections;
+using Unity.Netcode;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class PlayerController : NetworkBehaviour
+{
+    [Header("References")]
+    [SerializeField] PlayerInput playerInput;
+    [SerializeField] private Transform playerFeet;
+    [SerializeField] private Rigidbody2D rb;
+    
+    [Header("Settings")]
+    [SerializeField] float groundDetectionDistance = .5f;
+    [SerializeField] float inputDeadZone = 0.3f;
+    
+    [Header("Movement")]
+    [SerializeField] float moveSpeed;
+    [SerializeField] float jumpForce;
+    [SerializeField] private float airMoveSpeed;
+    [SerializeField] private float maxAirSpeed;
+    [SerializeField] private float coyoteTime;
+    [SerializeField] private float jumpBuffering;
+    
+    private enum PlayerStates
+    {
+        Idle,
+        Walking,
+        Falling,
+        WallHooking
+    }
+    
+    private StateMachine<PlayerStates> stateMachine = new StateMachine<PlayerStates>();
+    private float _horizontalInput;
+    bool _grounded;
+    RaycastHit2D _groundHit;
+    private bool _jumpBuffered;
+    private bool _coyoteTimed;
+
+    public override void OnNetworkSpawn()
+    {
+        if(!IsOwner) return;
+
+        base.OnNetworkSpawn();
+        
+        stateMachine.Add( new State<PlayerStates>(
+            PlayerStates.Idle,
+            onEnter: OnEnterIdle,
+            onUpdate: OnUpdateIdle,
+            onFixedUpdate: OnFixedUpdateIdle
+            ));
+        
+        stateMachine.Add(new State<PlayerStates>(
+            PlayerStates.Walking,
+            onEnter: OnEnterWalking,
+            onUpdate: OnUpdateWalking,
+            onFixedUpdate: OnFixedUpdateWalking
+            ));
+        
+        stateMachine.Add(new State<PlayerStates>(
+            PlayerStates.Falling,
+            onEnter: OnEnterFalling,
+            onUpdate: OnUpdateFalling,
+            onFixedUpdate: OnFixedUpdateFalling
+            ));
+        
+        stateMachine.Add(new State<PlayerStates>(
+            PlayerStates.WallHooking,
+            onEnter: OnEnterWallHooking,
+            onUpdate: OnUpdateWallHooking,
+            onFixedUpdate: OnFixedUpdateWallHooking
+            ));
+
+        stateMachine.ChangeState(PlayerStates.Idle);
+
+    }
+
+    private void OnEnable()
+    {
+        playerInput.actions["Jump"].performed += Jump;
+    }
+
+    void OnDisable()
+    {
+        playerInput.actions["Jump"].performed -= Jump;
+    }
+
+    void Update()
+    {
+        if(!IsOwner) return;
+        GetInputs();
+        GetSituation();
+        
+        stateMachine.Update();
+    }
+
+    private void GetSituation()
+    {
+        _grounded = Physics2D.Raycast(playerFeet.position, Vector2.down, groundDetectionDistance, ~LayerMask.GetMask("Player"));
+        Debug.DrawLine(playerFeet.position, playerFeet.position  + Vector3.down * groundDetectionDistance, Color.red);
+    }
+
+    private void GetInputs()
+    {
+        _horizontalInput = playerInput.actions["Move"].ReadValue<Vector2>().x;
+    }
+
+    void FixedUpdate()
+    {
+        if(!IsOwner) return;
+
+        stateMachine.FixedUpdate();
+    }
+
+    void LateUpdate()
+    {
+        if(!IsOwner) return;
+
+        stateMachine.LateUpdate();
+    }
+
+    #region Idle
+
+    void OnEnterIdle()
+    {
+        if (_jumpBuffered)
+        {
+            Jump();
+        }
+    }
+
+    void OnUpdateIdle()
+    {
+        if(!_grounded)
+        {
+            stateMachine.ChangeState(PlayerStates.Falling);
+        }
+        
+        if (Mathf.Abs(_horizontalInput) > inputDeadZone)
+        {
+            stateMachine.ChangeState(PlayerStates.Walking);
+        }
+    }
+
+    void OnFixedUpdateIdle()
+    {
+
+    }
+
+    #endregion
+    
+    #region Walking
+    
+    void OnEnterWalking()
+    {
+
+    }
+    
+    void OnUpdateWalking()
+    {
+        if(!_grounded)
+        {
+            stateMachine.ChangeState(PlayerStates.Falling);
+        }
+    }
+
+    void OnFixedUpdateWalking()
+    {
+        rb.linearVelocityX = _horizontalInput * moveSpeed;
+    }
+    
+    #endregion
+    
+    #region Falling
+    void OnEnterFalling()
+    {
+        if(stateMachine.previousState.iD == PlayerStates.Walking) StartCoroutine(CoyoteTimeCoroutine());
+    }
+    void OnUpdateFalling()
+    {
+        if (_grounded)
+        {
+            stateMachine.ChangeState(PlayerStates.Idle);
+        }
+    }
+
+    void OnFixedUpdateFalling()
+    {
+        if (Mathf.Abs(rb.linearVelocityX) < maxAirSpeed || Mathf.Abs(rb.linearVelocityX + _horizontalInput) < Mathf.Abs(rb.linearVelocityX))
+        {
+            rb.AddForce(Vector2.right * (_horizontalInput * airMoveSpeed), ForceMode2D.Force);
+        }
+    }
+
+    IEnumerator CoyoteTimeCoroutine()
+    {
+        _coyoteTimed = true;
+        yield return new WaitForSeconds(coyoteTime);
+        _coyoteTimed = false;
+    }
+    
+    #endregion
+    
+    #region WallHooking
+    void OnEnterWallHooking()
+    {
+    }
+    void OnUpdateWallHooking()
+    {
+    }
+    void OnFixedUpdateWallHooking()
+    {
+
+    }
+    #endregion
+    
+    #region PlayerAction
+    
+    void Jump(InputAction.CallbackContext context) => Jump();
+
+    void Jump()
+    {
+        if (_grounded || _coyoteTimed)
+        {
+            stateMachine.ChangeState(PlayerStates.Falling);
+            rb.linearVelocity = Vector3.zero;
+            rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+            _coyoteTimed = false;
+        }
+        else
+        {
+            StartCoroutine(JumpBufferingCoroutine());
+        }
+    }
+    
+
+    IEnumerator JumpBufferingCoroutine()
+    {
+        _jumpBuffered = true;
+        yield return new WaitForSeconds(jumpBuffering);
+        _jumpBuffered = false;
+    }
+    
+    #endregion
+    
+}
