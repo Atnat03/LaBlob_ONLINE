@@ -5,6 +5,5 @@
         //Appeler sur le serveur uniquement
         
         public bool IsRunning;
-        public int NumberPlayer;
     }
 }

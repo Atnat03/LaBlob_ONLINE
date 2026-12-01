@@ -15,6 +15,10 @@ namespace Controller
             {
                 _spriteRenderer.color = _nonOwnerColor;
             }
+            else
+            {
+                _spriteRenderer.sortingOrder = 1;
+            }
         }
     }
 }

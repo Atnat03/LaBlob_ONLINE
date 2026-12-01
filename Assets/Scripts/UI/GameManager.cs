@@ -74,6 +74,7 @@ namespace UI
         private void UpdateGameState(bool previousValue, bool newValue)
         {
             _timerText.transform.parent.gameObject.SetActive(newValue);
+            ChangeStateGame(newValue);
         }
 
         private void UpdateTimer(float previousValue, float newValue)
@@ -130,10 +131,11 @@ namespace UI
 
             _isGameStarted.Value = state;
             
+            ABPrint.Print("State " + state, ABColor.White);
+            
             InvokeEvent(new OnGameStateUpdate_EVENT
             {
                 IsRunning = state,
-                NumberPlayer = NetworkManager.Singleton.ConnectedClients.Count
             });
         }
 

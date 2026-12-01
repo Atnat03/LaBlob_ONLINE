@@ -138,6 +138,7 @@ GameObject:
   - component: {fileID: 9164798730116654936}
   - component: {fileID: 8817947198177052935}
   - component: {fileID: 632894491130789018}
+  - component: {fileID: 4229102861112634499}
   m_Layer: 3
   m_Name: PlayerTest
   m_TagString: Untagged
@@ -205,7 +206,7 @@ CapsuleCollider2D:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 8
   m_LayerOverridePriority: 0
   m_ForceSendLayers:
     serializedVersion: 2
@@ -368,3 +369,17 @@ MonoBehaviour:
   maxAirSpeed: 6
   coyoteTime: 0.2
   jumpBuffering: 0.5
+--- !u!114 &4229102861112634499
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9207338926072306241}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 870b52b8c81e46f6a2207d8b03353495, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Controller.PlayerControllerActivation
+  ShowTopMostFoldoutHeaderGroup: 1
+  _playerController: {fileID: 632894491130789018}
