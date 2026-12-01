@@ -57,6 +57,7 @@ namespace Network
                 
                 string joinCode = await RelayService.Instance.GetJoinCodeAsync(allocation.AllocationId);
                 LastJoinCode = joinCode;
+                GUIUtility.systemCopyBuffer = LastJoinCode;
 
                 ABPrint.Print("[GAME CREATE WITH CODE : " + joinCode + "]", ABColor.Green);
                 
