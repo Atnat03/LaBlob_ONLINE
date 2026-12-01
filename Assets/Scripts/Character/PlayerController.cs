@@ -22,6 +22,7 @@ public class PlayerController : NetworkBehaviour
     [SerializeField] private float maxAirSpeed;
     [SerializeField] private float coyoteTime;
     [SerializeField] private float jumpBuffering;
+    [SerializeField] private float wallDetectionDistance;
     
     private enum PlayerStates
     {
@@ -38,6 +39,8 @@ public class PlayerController : NetworkBehaviour
     private bool _jumpBuffered;
     private bool _coyoteTimed;
     private bool _justJumped;
+    private int _wallDetected;
+    
 
     public override void OnNetworkSpawn()
     {
@@ -102,6 +105,11 @@ public class PlayerController : NetworkBehaviour
     {
         _grounded = Physics2D.Raycast(playerFeet.position, Vector2.down, groundDetectionDistance, ~LayerMask.GetMask("Player"));
         Debug.DrawLine(playerFeet.position, playerFeet.position  + Vector3.down * groundDetectionDistance, Color.red);
+
+        _wallDetected = 0;
+        if( Physics2D.Raycast(transform.position, Vector2.right, wallDetectionDistance, ~LayerMask.GetMask("Player"))) _wallDetected = 1;
+        else if( Physics2D.Raycast(transform.position, -Vector2.right, wallDetectionDistance, ~LayerMask.GetMask("Player"))) _wallDetected = -1;
+        Debug.DrawLine(transform.position + Vector3.right * wallDetectionDistance, transform.position + Vector3.right * -wallDetectionDistance, Color.red);
     }
 
     private void GetInputs()
@@ -187,6 +195,12 @@ public class PlayerController : NetworkBehaviour
         if (_grounded && !_justJumped)
         {
             stateMachine.ChangeState(PlayerStates.Idle);
+            return;
+        }
+
+        if (_wallDetected != 0)
+        {
+            stateMachine.ChangeState(PlayerStates.WallHooking);
         }
     }
 
@@ -213,6 +227,7 @@ public class PlayerController : NetworkBehaviour
     }
     void OnUpdateWallHooking()
     {
+        if(_grounded)stateMachine.ChangeState(PlayerStates.Idle);
     }
     void OnFixedUpdateWallHooking()
     {

@@ -369,6 +369,7 @@ MonoBehaviour:
   maxAirSpeed: 6
   coyoteTime: 0.2
   jumpBuffering: 0.5
+  wallDetectionDistance: 1
 --- !u!114 &4229102861112634499
 MonoBehaviour:
   m_ObjectHideFlags: 0
