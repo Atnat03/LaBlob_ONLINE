@@ -1,4 +1,6 @@
 ﻿
+public struct OnPlayerDeathEvent
+{
 
 
-stru
+}
