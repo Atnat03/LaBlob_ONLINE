@@ -15,18 +15,9 @@ namespace Network
         [Header("Join")]
         [SerializeField] private Button _joinGameButton;
         [SerializeField] private TMP_InputField _joinCodeInputField;
-
-        private RelayManager relay;
         
         private void OnEnable()
         {
-            relay = RelayManager.instance;
-
-            if (relay == null)
-            {
-                ABPrint.Print("No RelayManager found !", ABColor.Red);
-            }
-            
             _createGameButton.onClick.AddListener(CreateGame);
             _joinGameButton.onClick.AddListener(JoinGame);
         }
@@ -39,7 +30,7 @@ namespace Network
 
         private void CreateGame()
         {
-            _ = relay.CreateRelay();
+            _ = RelayManager.instance.CreateRelay();
         }
 
         private void JoinGame()
@@ -49,7 +40,7 @@ namespace Network
                 ABPrint.Print("You must enter a game code !", ABColor.Red);
             }
             
-            _ = relay.JoinRelay(_joinCodeInputField.text);
+            _ = RelayManager.instance.JoinRelay(_joinCodeInputField.text);
         }
     }
 }

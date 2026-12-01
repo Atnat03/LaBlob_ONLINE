@@ -22,10 +22,25 @@ namespace Network
             instance = this;
         }
 
-        async Task InitializeServices()
+        private async Task InitializeServices()
         {
-            while (!AuthenticationService.Instance.IsSignedIn)
-                await Task.Yield();
+            try
+            {
+                if (UnityServices.State != ServicesInitializationState.Initialized)
+                {
+                    await UnityServices.InitializeAsync();
+                }
+
+                if (!AuthenticationService.Instance.IsSignedIn)
+                {
+                    await AuthenticationService.Instance.SignInAnonymouslyAsync();
+                }
+            }
+            catch (Exception e)
+            {
+                Debug.LogError("Erreur initialisation Unity Services : " + e);
+                throw;
+            }
         }
         
         #region Create a relay
