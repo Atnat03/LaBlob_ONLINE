@@ -23,6 +23,11 @@ public class PlayerController : NetworkBehaviour
     [SerializeField] private float coyoteTime;
     [SerializeField] private float jumpBuffering;
     [SerializeField] private float wallDetectionDistance;
+    [SerializeField] private float wallSlideDownwardForce = .5f;
+    [SerializeField] private float timeToUnstickFromWall = .5f;
+    [SerializeField] private Vector2 wallHookVector;
+    [SerializeField] private Vector2 wallJumpVector;
+    [SerializeField] private Vector2 wallLeapVector;
     
     private enum PlayerStates
     {
@@ -40,6 +45,7 @@ public class PlayerController : NetworkBehaviour
     private bool _coyoteTimed;
     private bool _justJumped;
     private int _wallDetected;
+    private bool _justUnstickedFromWall;
     
 
     public override void OnNetworkSpawn()
@@ -73,7 +79,8 @@ public class PlayerController : NetworkBehaviour
             PlayerStates.WallHooking,
             onEnter: OnEnterWallHooking,
             onUpdate: OnUpdateWallHooking,
-            onFixedUpdate: OnFixedUpdateWallHooking
+            onFixedUpdate: OnFixedUpdateWallHooking,
+            onExit: OnExitWallHooking
             ));
 
         stateMachine.ChangeState(PlayerStates.Idle);
@@ -198,7 +205,7 @@ public class PlayerController : NetworkBehaviour
             return;
         }
 
-        if (_wallDetected != 0)
+        if (_wallDetected != 0 && !_justUnstickedFromWall)
         {
             stateMachine.ChangeState(PlayerStates.WallHooking);
         }
@@ -222,17 +229,54 @@ public class PlayerController : NetworkBehaviour
     #endregion
     
     #region WallHooking
+    
+    private Coroutine unsitckCoroutine;
     void OnEnterWallHooking()
     {
+        rb.gravityScale = wallSlideDownwardForce;
     }
     void OnUpdateWallHooking()
     {
         if(_grounded)stateMachine.ChangeState(PlayerStates.Idle);
+        if((_horizontalInput * _wallDetected) < 0 && unsitckCoroutine == null) unsitckCoroutine = StartCoroutine(UnstickFromWallCoroutine());
     }
     void OnFixedUpdateWallHooking()
     {
-
+        
     }
+
+    void OnExitWallHooking(State<PlayerStates> nextState)
+    {
+        rb.gravityScale = 1;
+    }
+
+    IEnumerator UnstickFromWallCoroutine()
+    {
+        float elaspedTime = 0;
+        {
+            while (elaspedTime < timeToUnstickFromWall && (_horizontalInput * _wallDetected) < 0)
+            {
+                elaspedTime += Time.deltaTime;
+                yield return null;
+            }
+
+            if (elaspedTime >= timeToUnstickFromWall)
+            {
+                stateMachine.ChangeState(PlayerStates.Idle);
+                StartCoroutine(JustUnsticked());
+            }
+            
+            unsitckCoroutine =  null;
+        }
+    }
+
+    IEnumerator JustUnsticked()
+    {
+        _justUnstickedFromWall = true;
+        yield return new WaitForSeconds(.3f);
+        _justUnstickedFromWall = false;
+    }
+    
     #endregion
     
     #region PlayerAction
@@ -241,7 +285,14 @@ public class PlayerController : NetworkBehaviour
 
     void Jump()
     {
-        if (_grounded || _coyoteTimed)
+        
+        if (stateMachine.currentState.iD == PlayerStates.WallHooking)
+        {
+            if(_horizontalInput == 0) WallJump(wallJumpVector);
+            else if((_horizontalInput * _wallDetected) > 0) WallJump(wallHookVector);
+            else WallJump(wallLeapVector);
+        }
+        else if (_grounded || _coyoteTimed)
         {
             stateMachine.ChangeState(PlayerStates.Falling);
             rb.linearVelocityY = 0;
@@ -253,6 +304,14 @@ public class PlayerController : NetworkBehaviour
         {
             StartCoroutine(JumpBufferingCoroutine());
         }
+    }
+
+    void WallJump(Vector2 projectionVector)
+    {
+        stateMachine.ChangeState(PlayerStates.Falling);
+        rb.linearVelocityY = 0;
+        rb.AddForce(new Vector2(projectionVector.x * -_wallDetected, projectionVector.y), ForceMode2D.Impulse);
+        StartCoroutine(JustUnsticked());
     }
 
     IEnumerator JustJumpedCoroutine()

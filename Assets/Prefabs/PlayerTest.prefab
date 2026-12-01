@@ -365,11 +365,16 @@ MonoBehaviour:
   inputDeadZone: 0.3
   moveSpeed: 5
   jumpForce: 5
-  airMoveSpeed: 6
+  airMoveSpeed: 15
   maxAirSpeed: 6
   coyoteTime: 0.2
   jumpBuffering: 0.5
   wallDetectionDistance: 1
+  wallSlideDownwardForce: 0.5
+  timeToUnstickFromWall: 0.5
+  wallHookVector: {x: 1, y: 5}
+  wallJumpVector: {x: 2.5, y: 2.5}
+  wallLeapVector: {x: 5, y: 1}
 --- !u!114 &4229102861112634499
 MonoBehaviour:
   m_ObjectHideFlags: 0
