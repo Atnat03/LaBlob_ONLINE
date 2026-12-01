@@ -112,7 +112,15 @@ namespace UI
             if (!IsServer) return;
 
             _lastPlayedSecond = -1;
-            _cooldownTimer.Value = _secondeForCooldownBeforeStartTheGame;
+            if (NetworkManager.Singleton.ConnectedClients.Count > 1)
+            {
+                _cooldownTimer.Value = _secondeForCooldownBeforeStartTheGame;
+            }
+            else
+            {
+                _isGameStarted.Value = true;
+            }
+            
             _statingGameButton.SetActive(false);
         }
 
