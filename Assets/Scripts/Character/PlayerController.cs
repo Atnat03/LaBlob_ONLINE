@@ -37,6 +37,7 @@ public class PlayerController : NetworkBehaviour
     RaycastHit2D _groundHit;
     private bool _jumpBuffered;
     private bool _coyoteTimed;
+    private bool _justJumped;
 
     public override void OnNetworkSpawn()
     {
@@ -73,9 +74,11 @@ public class PlayerController : NetworkBehaviour
             ));
 
         stateMachine.ChangeState(PlayerStates.Idle);
-
     }
 
+    #region unityFunctions
+
+    
     private void OnEnable()
     {
         playerInput.actions["Jump"].performed += Jump;
@@ -119,6 +122,8 @@ public class PlayerController : NetworkBehaviour
 
         stateMachine.LateUpdate();
     }
+    
+    #endregion
 
     #region Idle
 
@@ -145,7 +150,7 @@ public class PlayerController : NetworkBehaviour
 
     void OnFixedUpdateIdle()
     {
-
+        if(!_justJumped) rb.linearVelocityX = 0f;
     }
 
     #endregion
@@ -179,7 +184,7 @@ public class PlayerController : NetworkBehaviour
     }
     void OnUpdateFalling()
     {
-        if (_grounded)
+        if (_grounded && !_justJumped)
         {
             stateMachine.ChangeState(PlayerStates.Idle);
         }
@@ -224,16 +229,23 @@ public class PlayerController : NetworkBehaviour
         if (_grounded || _coyoteTimed)
         {
             stateMachine.ChangeState(PlayerStates.Falling);
-            rb.linearVelocity = Vector3.zero;
+            rb.linearVelocityY = 0;
             rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
             _coyoteTimed = false;
+            StartCoroutine(JustJumpedCoroutine());
         }
         else
         {
             StartCoroutine(JumpBufferingCoroutine());
         }
     }
-    
+
+    IEnumerator JustJumpedCoroutine()
+    {
+        _justJumped = true;
+        yield return new WaitForSeconds(.2f);
+        _justJumped = false;
+    }
 
     IEnumerator JumpBufferingCoroutine()
     {
