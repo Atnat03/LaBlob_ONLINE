@@ -172,6 +172,7 @@ namespace GameManaging
             {
                 StartCoroutine(WaitForNextRoundRoutine());
                 _currentRank = 1;
+                _currentTimer.Value = 0;
             }
         }
 
