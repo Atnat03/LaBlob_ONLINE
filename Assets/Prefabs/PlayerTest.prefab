@@ -809,6 +809,8 @@ MonoBehaviour:
   playerInput: {fileID: 8817947198177052935}
   playerFeet: {fileID: 5211952917981106197}
   rb: {fileID: 3644769407845098303}
+  animator: {fileID: 6420199804277266905}
+  modelTransform: {fileID: 8923038079727844631}
   groundDetectionDistance: 0.1
   inputDeadZone: 0.3
   playerHeight: 1.5
