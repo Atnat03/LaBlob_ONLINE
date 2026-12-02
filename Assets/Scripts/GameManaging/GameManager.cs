@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using Bus;
 using Controller;
 using MyPrint;
@@ -36,6 +37,11 @@ namespace GameManaging
         [SerializeField] private FinishRankElement _uiRankElement;
         [SerializeField] private Transform _uiRankParent;
         private int _currentRank = 1;
+        
+        [Header("Replay")]
+        [SerializeField] private float _timeBetweenRound = 3f;
+        [SerializeField] private GameObject _nexRoundUI;
+        [SerializeField] private Transform _spawnPosition;
         
         public override void OnNetworkSpawn()
         {
@@ -133,7 +139,7 @@ namespace GameManaging
 
         public void StopGame()
         {
-          ChangeStateGame(false);  
+           ChangeStateGame(false);
         } 
         
         void ChangeStateGame(bool state)
@@ -149,25 +155,80 @@ namespace GameManaging
 
         [Rpc(SendTo.Server)]
         private void ResumeGameRpc(bool state) => ChangeStateGame(state);
+        
         #endregion
         
-
         #region Finish
         
-        public void PlayerPassTheLine(NetworkObject player, string playerName)
+        public void PlayerPassTheLine(string playerName)
         {
             if (!IsServer) return;
             
             ReplicateUpdateRankRpc(playerName, _currentRank, _currentTimer.Value);
             
             _currentRank++;
+
+            if (IsAllPlayerAreFinished())
+            {
+                StartCoroutine(WaitForNextRoundRoutine());
+                _currentRank = 1;
+            }
         }
 
+        private IEnumerator WaitForNextRoundRoutine()
+        {
+            _isGameStarted.Value = false;
+
+            ShowUIBetweenRoundRpc(true);
+            
+            yield return new WaitForSeconds(_timeBetweenRound / 2);
+            
+            TeleportAllPlayers();
+            
+            yield return new WaitForSeconds(_timeBetweenRound / 2);
+
+            ShowUIBetweenRoundRpc(false);
+
+            _cooldownTimer.Value = _secondeForCooldownBeforeStartTheGame;
+        }
+
+        private void TeleportAllPlayers()
+        {
+            if (!IsServer) return;
+            
+            foreach (var client in NetworkManager.Singleton.ConnectedClientsList)
+            {
+                if (client.PlayerObject == null) continue;
+
+                Vector3 spawnPosition = _spawnPosition.position;
+                client.PlayerObject.GetComponent<PlayerPersonalisation>().TeleportPlayerRpc(spawnPosition);
+            }
+        }
+        
+        [Rpc(SendTo.Everyone)]
+        private void ShowUIBetweenRoundRpc(bool state)
+        {
+            _nexRoundUI.SetActive(state);
+
+            if (!state)
+            {
+                for (int i = 0; i < _uiRankParent.childCount; i++)
+                {
+                    Destroy(_uiRankParent.GetChild(i).gameObject);
+                }
+            }
+        }
+        
         [Rpc(SendTo.Everyone)]
         private void ReplicateUpdateRankRpc(FixedString32Bytes playerName, int rank, float time)
         {
             FinishRankElement instanceUI = Instantiate(_uiRankElement, _uiRankParent);
             instanceUI.Setup(rank, time, playerName.Value);
+        }
+
+        private bool IsAllPlayerAreFinished()
+        {
+            return _currentRank > NetworkManager.Singleton.ConnectedClients.Count;
         }
 
         #endregion

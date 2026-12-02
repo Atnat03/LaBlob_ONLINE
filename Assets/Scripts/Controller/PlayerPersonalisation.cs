@@ -72,5 +72,14 @@ namespace Controller
             if (_nameText != null)
                 _nameText.text = newName.ToString();
         }
+        
+        [Rpc(SendTo.Owner)]
+        public void TeleportPlayerRpc(Vector3 position)
+        {
+            if (!IsOwner) return;
+
+            transform.position = position;
+            GetComponent<PlayerController>().stateMachine.ChangeState(PlayerController.PlayerStates.Idle);
+        }
     }
 }

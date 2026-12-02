@@ -17,8 +17,8 @@ namespace GameManaging
             if (!IsServer) return;
 
             PlayerPersonalisation personalisation = pc.GetComponent<PlayerPersonalisation>();
-            _gameManager.PlayerPassTheLine(pc.NetworkObject, personalisation.PlayerName);
-            pc.stateMachine.ChangeState(PlayerController.PlayerStates.Desactivated);
+            _gameManager.PlayerPassTheLine(personalisation.PlayerName);
+            pc.DesactivatedPlayerRpc();
         }
     }
 }

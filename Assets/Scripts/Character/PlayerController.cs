@@ -289,6 +289,12 @@ public class PlayerController : NetworkBehaviour
 
     #region Desactivated
 
+    [Rpc(SendTo.Everyone)]
+    public void DesactivatedPlayerRpc()
+    {
+        stateMachine.ChangeState(PlayerStates.Desactivated);
+    }
+    
     void OnEnterDesactivated()
     {
         rb.linearVelocity = Vector2.zero;

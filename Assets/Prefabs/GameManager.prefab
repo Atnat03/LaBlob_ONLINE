@@ -47,7 +47,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 1936810478
+  GlobalObjectIdHash: 1512622247
   InScenePlacedSourceGlobalObjectIdHash: 3619072650
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -92,7 +92,7 @@ MonoBehaviour:
   _audioSource: {fileID: 5037720225504243299}
   _statingGameButton: {fileID: 0}
   _countDownText: {fileID: 0}
-  _secondeForCooldownBeforeStartTheGame: 4
+  _secondeForCooldownBeforeStartTheGame: 3
   _cooldownTextColors:
   - {r: 1, g: 0, b: 0, a: 1}
   - {r: 1, g: 0.52179044, b: 0, a: 1}
@@ -105,6 +105,9 @@ MonoBehaviour:
   _timerText: {fileID: 0}
   _uiRankElement: {fileID: 2675614958360093487, guid: 9c89b2b20feee404286e1653d8b79cd9, type: 3}
   _uiRankParent: {fileID: 0}
+  _timeBetweenRound: 4
+  _nexRoundUI: {fileID: 0}
+  _spawnPosition: {fileID: 0}
 --- !u!1 &1669746723948545088
 GameObject:
   m_ObjectHideFlags: 0
