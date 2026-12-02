@@ -20,11 +20,6 @@ namespace UI
         public override void OnNetworkSpawn()
         {
             ListenToEvent<OnGameStateUpdate_EVENT>(UpdateState);
-            
-            if (!IsOwner)
-            {
-                Destroy(_inputField.gameObject);
-            }
         }
 
         private void UpdateState(OnGameStateUpdate_EVENT data)

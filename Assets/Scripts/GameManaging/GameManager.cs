@@ -1,5 +1,6 @@
 ﻿using System;
 using Bus;
+using Controller;
 using MyPrint;
 using TMPro;
 using UI;
@@ -153,11 +154,11 @@ namespace GameManaging
 
         #region Finish
         
-        public void PlayerPassTheLine(NetworkObject player)
+        public void PlayerPassTheLine(NetworkObject player, string playerName)
         {
             if (!IsServer) return;
             
-            ReplicateUpdateRankRpc(player.transform.name, _currentRank, _currentTimer.Value);
+            ReplicateUpdateRankRpc(playerName, _currentRank, _currentTimer.Value);
             
             _currentRank++;
         }
