@@ -12,6 +12,8 @@ public class PlayerController : NetworkBehaviour
     [SerializeField] private Rigidbody2D rb;
     [SerializeField] private Animator animator;
     [SerializeField] private Transform modelTransform;
+    [SerializeField] private ParticleSystem landParticles;
+    [SerializeField] private ParticleSystem jumpDustParticles;
     
     [Header("Settings")]
     [SerializeField] float groundDetectionDistance = .5f;
@@ -194,7 +196,11 @@ public class PlayerController : NetworkBehaviour
             Jump();
         }
 
-        if (_grounded) _hasDash = true;
+        if (_grounded)
+        {
+            _hasDash = true;
+            landParticles.Play();
+        }
     }
 
     void OnUpdateIdle()
@@ -401,6 +407,7 @@ public class PlayerController : NetworkBehaviour
         }
         else if (_grounded || _coyoteTimed)
         {
+            jumpDustParticles.Play();
             stateMachine.ChangeState(PlayerStates.Falling);
             rb.linearVelocityY = 0;
             rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
@@ -415,6 +422,7 @@ public class PlayerController : NetworkBehaviour
 
     void WallJump(Vector2 projectionVector)
     {
+        jumpDustParticles.Play();
         stateMachine.ChangeState(PlayerStates.Falling);
         rb.linearVelocityY = 0;
         rb.AddForce(new Vector2(projectionVector.x * -_wallDetected, projectionVector.y), ForceMode2D.Impulse);
