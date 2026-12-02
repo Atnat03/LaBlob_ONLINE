@@ -1298,7 +1298,7 @@ MonoBehaviour:
   _createGameButton: {fileID: 596464405}
   _joinGameButton: {fileID: 1001602673}
   _joinCodeInputField: {fileID: 1562232011}
-  _gameSceneName: Game
+  _gameSceneName: MiniBoucle
 --- !u!1 &1562232009
 GameObject:
   m_ObjectHideFlags: 0

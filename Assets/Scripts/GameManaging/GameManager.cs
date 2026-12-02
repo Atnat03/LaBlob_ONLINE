@@ -1,12 +1,14 @@
 ﻿using System;
 using Bus;
 using MyPrint;
-using NUnit.Framework.Internal.Filters;
 using TMPro;
+using UI;
+using Unity.Collections;
 using Unity.Netcode;
+using Unity.Services.Lobbies;
 using UnityEngine;
 
-namespace UI
+namespace GameManaging
 {
     public class GameManager : NetworkBusListener
     {
@@ -25,10 +27,14 @@ namespace UI
         private int _lastPlayedSecond = -1;
         private readonly NetworkVariable<float> _cooldownTimer = new NetworkVariable<float>();
         
-        
         [Header("Timer")]
         [SerializeField] private TextMeshProUGUI _timerText;
         private readonly NetworkVariable<float> _currentTimer = new NetworkVariable<float>();
+        
+        [Header("Finish Line")]
+        [SerializeField] private FinishRankElement _uiRankElement;
+        [SerializeField] private Transform _uiRankParent;
+        private int _currentRank = 1;
         
         public override void OnNetworkSpawn()
         {
@@ -142,6 +148,27 @@ namespace UI
 
         [Rpc(SendTo.Server)]
         private void ResumeGameRpc(bool state) => ChangeStateGame(state);
+        #endregion
+        
+
+        #region Finish
+        
+        public void PlayerPassTheLine(NetworkObject player)
+        {
+            if (!IsServer) return;
+            
+            ReplicateUpdateRankRpc(player.transform.name, _currentRank, _currentTimer.Value);
+            
+            _currentRank++;
+        }
+
+        [Rpc(SendTo.Everyone)]
+        private void ReplicateUpdateRankRpc(FixedString32Bytes playerName, int rank, float time)
+        {
+            FinishRankElement instanceUI = Instantiate(_uiRankElement, _uiRankParent);
+            instanceUI.Setup(rank, time, playerName.Value);
+        }
+
         #endregion
     }
 }
