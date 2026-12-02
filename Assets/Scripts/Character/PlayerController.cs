@@ -10,6 +10,8 @@ public class PlayerController : NetworkBehaviour
     [SerializeField] PlayerInput playerInput;
     [SerializeField] private Transform playerFeet;
     [SerializeField] private Rigidbody2D rb;
+    [SerializeField] private Animator animator;
+    [SerializeField] private Transform modelTransform;
     
     [Header("Settings")]
     [SerializeField] float groundDetectionDistance = .5f;
@@ -91,6 +93,8 @@ public class PlayerController : NetworkBehaviour
             ));
 
         stateMachine.ChangeState(PlayerStates.Idle);
+        
+        animator.SetBool("isDead" , false);
     }
 
     #region unityFunctions
@@ -111,9 +115,11 @@ public class PlayerController : NetworkBehaviour
         if(!IsOwner) return;
         GetInputs();
         GetSituation();
+        UpdateAnimator();
         
         stateMachine.Update();
     }
+
 
     private void GetSituation()
     {
@@ -130,6 +136,19 @@ public class PlayerController : NetworkBehaviour
     private void GetInputs()
     {
         _horizontalInput = playerInput.actions["Move"].ReadValue<Vector2>().x;
+    }
+    
+    private void UpdateAnimator()
+    {
+        animator.SetFloat("speed", Mathf.Abs(rb.linearVelocityX));
+        animator.SetFloat("verticalSpeed", rb.linearVelocityY);
+        animator.SetBool("isFalling" , stateMachine.currentState.iD == PlayerStates.Falling);
+        animator.SetBool("slidingOnWall" , stateMachine.currentState.iD == PlayerStates.WallHooking);
+        animator.SetBool("Grounded" , _grounded);
+
+        Vector3 modelScale = modelTransform.localScale;
+        modelScale.x *= modelTransform.localScale.x * _horizontalInput > 0 ? 1f : -1f;
+        modelTransform.localScale = modelScale;
     }
 
     void FixedUpdate()
