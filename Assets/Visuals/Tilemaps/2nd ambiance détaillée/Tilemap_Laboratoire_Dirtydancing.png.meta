@@ -1,0 +1,743 @@
+fileFormatVersion: 2
+guid: bb24105ef17941044bd0fce5ffa98599
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 12
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 256
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Server
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirtydancing_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93d1686e69ff71d41b034b58258fe5b1
+      internalID: -1582695300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirtydancing_1
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 768
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c3424a230da2bc438fdc5b5e2d439e8
+      internalID: -234853627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirtydancing_2
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 768
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39ebfc10b693b70408c123b53081cb0e
+      internalID: -1513547649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirtydancing_3
+      rect:
+        serializedVersion: 2
+        x: 765
+        y: 768
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb9f0d74bb360f746983e447e789ef63
+      internalID: 634400772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirtydancing_4
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 768
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c516a8d66fa9594cad081b6864eb3b8
+      internalID: 32036663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirtydancing_5
+      rect:
+        serializedVersion: 2
+        x: 1275
+        y: 768
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f20c0c22838ed349944c928bd55d0ec
+      internalID: 1770021153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirtydancing_6
+      rect:
+        serializedVersion: 2
+        x: 1530
+        y: 768
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c3994489bf0e4304fbadd1eb5a0626b0
+      internalID: -234561919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirtydancing_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b45f7b07b1d6ea5419abcd887128b1ee
+      internalID: 1150146630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirtydancing_8
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 512
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a041044912badc54c934efb386d9a168
+      internalID: 590914935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirtydancing_9
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 512
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54698f94c15b7b241936d00b01e8d4dc
+      internalID: 438160984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirtydancing_10
+      rect:
+        serializedVersion: 2
+        x: 765
+        y: 512
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5a6bf89d9e3d774b828f8c1649f0161
+      internalID: -161828670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirtydancing_11
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 512
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f0305d471c0fd04f82127740c51c581
+      internalID: 2088749123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirtydancing_12
+      rect:
+        serializedVersion: 2
+        x: 1275
+        y: 512
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 335ac2fd364c8bd44816127e4bfeabe8
+      internalID: -1596490412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirtydancing_13
+      rect:
+        serializedVersion: 2
+        x: 1530
+        y: 512
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b1dd266fb3808444b039eb9653ac523
+      internalID: -343763427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirtydancing_14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4f4b8582df57dd42a994b965cd10dd0
+      internalID: -50147238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirtydancing_15
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 256
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8637d10f84c4f9b45bf167e4e0a67434
+      internalID: 671284671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirtydancing_16
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 256
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dbcfd6376d893d942aed0b237acff44c
+      internalID: -755376886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirtydancing_17
+      rect:
+        serializedVersion: 2
+        x: 765
+        y: 256
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d6334686fc2da74cbfbbc43deef79a4
+      internalID: 771076204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirtydancing_18
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 256
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a11dcda67d8d60a4c8e9368b0814175a
+      internalID: 1650426729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirtydancing_19
+      rect:
+        serializedVersion: 2
+        x: 1275
+        y: 256
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: faa71b8497fbd104498c0ffe3430f580
+      internalID: 1346585165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirtydancing_20
+      rect:
+        serializedVersion: 2
+        x: 1530
+        y: 256
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ffff5b9284df30749b2418a5ece41340
+      internalID: -701022784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirtydancing_21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8c00cfa722a4cd4994a289ca8d2fae3
+      internalID: -147372637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirtydancing_22
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 0
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: adf206886a0f85744867e1455d897fa8
+      internalID: -535062795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirtydancing_23
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 0
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3954417a4d4fb8418b8bd32a4d16c94
+      internalID: 107445967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirtydancing_24
+      rect:
+        serializedVersion: 2
+        x: 765
+        y: 0
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e88d8210d2b1a74da7450b7907853dd
+      internalID: 2067584966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirtydancing_25
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 0
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 09a7110b616f64b4ca2f053a915a3553
+      internalID: 1054122147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirtydancing_26
+      rect:
+        serializedVersion: 2
+        x: 1275
+        y: 0
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5c0e2da047e03443877683883cdaccb
+      internalID: 937522344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirtydancing_27
+      rect:
+        serializedVersion: 2
+        x: 1530
+        y: 0
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a1ed7c42c56147048beb3f0b802893cf
+      internalID: -861172034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Tilemap_Laboratoire_Dirtydancing_0: -1582695300
+      Tilemap_Laboratoire_Dirtydancing_1: -234853627
+      Tilemap_Laboratoire_Dirtydancing_10: -161828670
+      Tilemap_Laboratoire_Dirtydancing_11: 2088749123
+      Tilemap_Laboratoire_Dirtydancing_12: -1596490412
+      Tilemap_Laboratoire_Dirtydancing_13: -343763427
+      Tilemap_Laboratoire_Dirtydancing_14: -50147238
+      Tilemap_Laboratoire_Dirtydancing_15: 671284671
+      Tilemap_Laboratoire_Dirtydancing_16: -755376886
+      Tilemap_Laboratoire_Dirtydancing_17: 771076204
+      Tilemap_Laboratoire_Dirtydancing_18: 1650426729
+      Tilemap_Laboratoire_Dirtydancing_19: 1346585165
+      Tilemap_Laboratoire_Dirtydancing_2: -1513547649
+      Tilemap_Laboratoire_Dirtydancing_20: -701022784
+      Tilemap_Laboratoire_Dirtydancing_21: -147372637
+      Tilemap_Laboratoire_Dirtydancing_22: -535062795
+      Tilemap_Laboratoire_Dirtydancing_23: 107445967
+      Tilemap_Laboratoire_Dirtydancing_24: 2067584966
+      Tilemap_Laboratoire_Dirtydancing_25: 1054122147
+      Tilemap_Laboratoire_Dirtydancing_26: 937522344
+      Tilemap_Laboratoire_Dirtydancing_27: -861172034
+      Tilemap_Laboratoire_Dirtydancing_3: 634400772
+      Tilemap_Laboratoire_Dirtydancing_4: 32036663
+      Tilemap_Laboratoire_Dirtydancing_5: 1770021153
+      Tilemap_Laboratoire_Dirtydancing_6: -234561919
+      Tilemap_Laboratoire_Dirtydancing_7: 1150146630
+      Tilemap_Laboratoire_Dirtydancing_8: 590914935
+      Tilemap_Laboratoire_Dirtydancing_9: 438160984
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

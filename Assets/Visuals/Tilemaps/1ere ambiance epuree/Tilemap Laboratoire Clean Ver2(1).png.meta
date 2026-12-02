@@ -1,0 +1,721 @@
+fileFormatVersion: 2
+guid: af9f535026b249d408a6f1e05a6b84f6
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 12
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 256
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Server
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Tilemap Laboratoire Clean Ver2(1)_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4e663ae7d0c70648ad9bd51863f80a1
+      internalID: 500770963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap Laboratoire Clean Ver2(1)_1
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 768
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ef1d96623c679b4f89e0d67cdf0b8fe
+      internalID: 174524741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap Laboratoire Clean Ver2(1)_2
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 768
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0cf99ea89dba78e47af58ca5fcb0cdd8
+      internalID: -1122843083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap Laboratoire Clean Ver2(1)_3
+      rect:
+        serializedVersion: 2
+        x: 765
+        y: 768
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea6b124fa68ba654a80112dd2b449100
+      internalID: -1488080900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap Laboratoire Clean Ver2(1)_4
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 768
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01f94abd98d67e44799314002f3ded68
+      internalID: -196256616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap Laboratoire Clean Ver2(1)_5
+      rect:
+        serializedVersion: 2
+        x: 1275
+        y: 768
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 769fd7f6ca202f348b91225278dc30a9
+      internalID: 396617968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap Laboratoire Clean Ver2(1)_6
+      rect:
+        serializedVersion: 2
+        x: 1530
+        y: 768
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b040c8c56f60b9c47b4d23b68e424414
+      internalID: -1254760574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap Laboratoire Clean Ver2(1)_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6314fc02c42d0e140b07838187f102d1
+      internalID: -1733550134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap Laboratoire Clean Ver2(1)_8
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 512
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 06c7c8fc38ed3b44683e02b71a8ffddc
+      internalID: -578136788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap Laboratoire Clean Ver2(1)_9
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 512
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47058c296c5dd8841ab9af51a9dac4c8
+      internalID: -286493883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap Laboratoire Clean Ver2(1)_10
+      rect:
+        serializedVersion: 2
+        x: 765
+        y: 512
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 254effb51fa672046bd9ad6de0665095
+      internalID: 198018715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap Laboratoire Clean Ver2(1)_11
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 512
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac3b038cfae50d3449c4764b8d134e6b
+      internalID: 1559343137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap Laboratoire Clean Ver2(1)_12
+      rect:
+        serializedVersion: 2
+        x: 1275
+        y: 512
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b5b7b77824b507429adf6cc397d07ca
+      internalID: -1023925719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap Laboratoire Clean Ver2(1)_13
+      rect:
+        serializedVersion: 2
+        x: 1530
+        y: 512
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9db82575cbbd97445a6a53460767bdd1
+      internalID: -391561808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap Laboratoire Clean Ver2(1)_14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c7ffc3c554baec4ba1645fdd37e61e4
+      internalID: 362325365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap Laboratoire Clean Ver2(1)_15
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 256
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5bce2f8db691d4640998e4a7d15c6270
+      internalID: -1209674105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap Laboratoire Clean Ver2(1)_16
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 256
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2185f5573b8a0540bf770091c79117f
+      internalID: 1890862066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap Laboratoire Clean Ver2(1)_17
+      rect:
+        serializedVersion: 2
+        x: 765
+        y: 256
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e7d1c7a17ad673c4ca1aae4d410ee66d
+      internalID: 535384569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap Laboratoire Clean Ver2(1)_18
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 256
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e99da1846c83864ebda5c5bf28eee6b
+      internalID: -1153416480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap Laboratoire Clean Ver2(1)_19
+      rect:
+        serializedVersion: 2
+        x: 1275
+        y: 256
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1de6c716155e89e47a179890475b12e1
+      internalID: 453473995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap Laboratoire Clean Ver2(1)_20
+      rect:
+        serializedVersion: 2
+        x: 1530
+        y: 256
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af39de88b6e055640a49fea137c9c675
+      internalID: -1141127918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap Laboratoire Clean Ver2(1)_21
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dfab1163310265a4b8814f18255cd273
+      internalID: -286943129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap Laboratoire Clean Ver2(1)_22
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 0
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b67db2a39dafd6d4cbd4eb4677b0dce2
+      internalID: -625602451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap Laboratoire Clean Ver2(1)_23
+      rect:
+        serializedVersion: 2
+        x: 765
+        y: 0
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58f3372b1d813c040932893bdee0ba0a
+      internalID: 583993901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap Laboratoire Clean Ver2(1)_24
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 0
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9888f9f454e2c34ba180089164ba1c8
+      internalID: 1354554732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap Laboratoire Clean Ver2(1)_25
+      rect:
+        serializedVersion: 2
+        x: 1275
+        y: 0
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb98743daf4e1e04c87b51f69b39fbdc
+      internalID: 134075612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap Laboratoire Clean Ver2(1)_26
+      rect:
+        serializedVersion: 2
+        x: 1530
+        y: 0
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a2cf8fee0a7a35468736f766d3fe82e
+      internalID: -1163808575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Tilemap Laboratoire Clean Ver2(1)_0: 500770963
+      Tilemap Laboratoire Clean Ver2(1)_1: 174524741
+      Tilemap Laboratoire Clean Ver2(1)_10: 198018715
+      Tilemap Laboratoire Clean Ver2(1)_11: 1559343137
+      Tilemap Laboratoire Clean Ver2(1)_12: -1023925719
+      Tilemap Laboratoire Clean Ver2(1)_13: -391561808
+      Tilemap Laboratoire Clean Ver2(1)_14: 362325365
+      Tilemap Laboratoire Clean Ver2(1)_15: -1209674105
+      Tilemap Laboratoire Clean Ver2(1)_16: 1890862066
+      Tilemap Laboratoire Clean Ver2(1)_17: 535384569
+      Tilemap Laboratoire Clean Ver2(1)_18: -1153416480
+      Tilemap Laboratoire Clean Ver2(1)_19: 453473995
+      Tilemap Laboratoire Clean Ver2(1)_2: -1122843083
+      Tilemap Laboratoire Clean Ver2(1)_20: -1141127918
+      Tilemap Laboratoire Clean Ver2(1)_21: -286943129
+      Tilemap Laboratoire Clean Ver2(1)_22: -625602451
+      Tilemap Laboratoire Clean Ver2(1)_23: 583993901
+      Tilemap Laboratoire Clean Ver2(1)_24: 1354554732
+      Tilemap Laboratoire Clean Ver2(1)_25: 134075612
+      Tilemap Laboratoire Clean Ver2(1)_26: -1163808575
+      Tilemap Laboratoire Clean Ver2(1)_3: -1488080900
+      Tilemap Laboratoire Clean Ver2(1)_4: -196256616
+      Tilemap Laboratoire Clean Ver2(1)_5: 396617968
+      Tilemap Laboratoire Clean Ver2(1)_6: -1254760574
+      Tilemap Laboratoire Clean Ver2(1)_7: -1733550134
+      Tilemap Laboratoire Clean Ver2(1)_8: -578136788
+      Tilemap Laboratoire Clean Ver2(1)_9: -286493883
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
