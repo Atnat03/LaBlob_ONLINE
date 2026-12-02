@@ -133,7 +133,15 @@ public class PlayerController : NetworkBehaviour
         if(!IsOwner) return;
         GetInputs();
         GetSituation();
-        UpdateAnimator();
+        UpdateAnimatorRpc(new AnimtorData
+        {
+            speed =  Mathf.Abs(rb.linearVelocityX),
+            verticalSpeed = rb.linearVelocityY,
+            isFalling = stateMachine.currentState.iD == PlayerStates.Falling,
+            slidingOnWall =  stateMachine.currentState.iD == PlayerStates.WallHooking,
+            Grounded = _grounded,
+            horizontalInput = _horizontalInput
+        });
         
         stateMachine.Update();
     }
@@ -158,17 +166,37 @@ public class PlayerController : NetworkBehaviour
         if(Mathf.Abs(rawInput) > 0.3f) _horizontalInput = rawInput;
     }
     
-    private void UpdateAnimator()
+    [Rpc(SendTo.Everyone)]
+    private void UpdateAnimatorRpc(AnimtorData data)
     {
-        animator.SetFloat("speed", Mathf.Abs(rb.linearVelocityX));
-        animator.SetFloat("verticalSpeed", rb.linearVelocityY);
-        animator.SetBool("isFalling" , stateMachine.currentState.iD == PlayerStates.Falling);
-        animator.SetBool("slidingOnWall" , stateMachine.currentState.iD == PlayerStates.WallHooking);
-        animator.SetBool("Grounded" , _grounded);
+        animator.SetFloat("speed", data.speed);
+        animator.SetFloat("verticalSpeed", data.verticalSpeed);
+        animator.SetBool("isFalling" , data.isFalling);
+        animator.SetBool("slidingOnWall" , data.slidingOnWall);
+        animator.SetBool("Grounded" , data.Grounded);
 
         Vector3 modelScale = modelTransform.localScale;
-        modelScale.x *= modelTransform.localScale.x * _horizontalInput >= 0 ? 1f : -1f;
+        modelScale.x *= modelTransform.localScale.x * data.horizontalInput >= 0 ? 1f : -1f;
         modelTransform.localScale = modelScale;
+    }
+
+    public struct AnimtorData : INetworkSerializable
+    {
+        public float speed;
+        public float verticalSpeed;
+        public bool isFalling;
+        public bool slidingOnWall;
+        public bool Grounded;
+        public float horizontalInput;
+        public void NetworkSerialize<T>(BufferSerializer<T> serializer) where T : IReaderWriter
+        {
+            serializer.SerializeValue(ref speed);
+            serializer.SerializeValue(ref verticalSpeed);
+            serializer.SerializeValue(ref isFalling);
+            serializer.SerializeValue(ref slidingOnWall);
+            serializer.SerializeValue(ref Grounded);
+            serializer.SerializeValue(ref horizontalInput);
+        }
     }
 
     void FixedUpdate()
