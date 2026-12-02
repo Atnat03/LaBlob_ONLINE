@@ -30,15 +30,16 @@ public class PlayerController : NetworkBehaviour
     [SerializeField] private Vector2 wallJumpVector;
     [SerializeField] private Vector2 wallLeapVector;
     
-    private enum PlayerStates
+    public enum PlayerStates
     {
         Idle,
         Walking,
         Falling,
-        WallHooking
+        WallHooking,
+        Desactivated
     }
     
-    private StateMachine<PlayerStates> stateMachine = new StateMachine<PlayerStates>();
+    public StateMachine<PlayerStates> stateMachine = new StateMachine<PlayerStates>();
     private float _horizontalInput;
     bool _grounded;
     RaycastHit2D _groundHit;
@@ -82,6 +83,11 @@ public class PlayerController : NetworkBehaviour
             onUpdate: OnUpdateWallHooking,
             onFixedUpdate: OnFixedUpdateWallHooking,
             onExit: OnExitWallHooking
+            ));
+        
+        stateMachine.Add(new State<PlayerStates>(
+            PlayerStates.Desactivated,
+            onEnter: OnEnterDesactivated
             ));
 
         stateMachine.ChangeState(PlayerStates.Idle);
@@ -232,7 +238,7 @@ public class PlayerController : NetworkBehaviour
     
     #region WallHooking
     
-    private Coroutine unsitckCoroutine;
+    private Coroutine _unsitckCoroutine;
     void OnEnterWallHooking()
     {
         rb.gravityScale = wallSlideDownwardForce;
@@ -240,7 +246,7 @@ public class PlayerController : NetworkBehaviour
     void OnUpdateWallHooking()
     {
         if(_grounded || _wallDetected == 0)stateMachine.ChangeState(PlayerStates.Idle);
-        if((_horizontalInput * _wallDetected) < 0 && unsitckCoroutine == null) unsitckCoroutine = StartCoroutine(UnstickFromWallCoroutine());
+        if((_horizontalInput * _wallDetected) < 0 && _unsitckCoroutine == null) _unsitckCoroutine = StartCoroutine(UnstickFromWallCoroutine());
     }
     void OnFixedUpdateWallHooking()
     {
@@ -268,7 +274,7 @@ public class PlayerController : NetworkBehaviour
                 StartCoroutine(JustUnsticked());
             }
             
-            unsitckCoroutine =  null;
+            _unsitckCoroutine =  null;
         }
     }
 
@@ -279,6 +285,15 @@ public class PlayerController : NetworkBehaviour
         _justUnstickedFromWall = false;
     }
     
+    #endregion
+
+    #region Desactivated
+
+    void OnEnterDesactivated()
+    {
+        rb.linearVelocity = Vector2.zero;
+    }
+
     #endregion
     
     #region PlayerAction
