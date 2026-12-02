@@ -1,10 +1,12 @@
 ﻿
+using System;
 using Bus;
 using TMPro;
 using UI;
 using Unity.Collections;
 using Unity.Netcode;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace Controller
 {
@@ -18,9 +20,10 @@ namespace Controller
         [SerializeField] private TextMeshProUGUI _nameText;
 
         private readonly NetworkVariable<FixedString32Bytes> _playerName = new NetworkVariable<FixedString32Bytes>("Player", NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
-
         public string PlayerName => _playerName.Value.ToString();
 
+        public Action<ulong, string> OnPlayerNameUpdated;
+        
         public override void OnNetworkSpawn()
         {
             _playerName.OnValueChanged += OnPlayerNameChanged;
@@ -65,6 +68,11 @@ namespace Controller
         private void OnPlayerNameChanged(FixedString32Bytes previousValue, FixedString32Bytes newValue)
         {
             UpdateNameText(newValue);
+
+            if (IsServer)
+            {
+                OnPlayerNameUpdated?.Invoke(OwnerClientId, newValue.ToString());
+            }
         }
 
         private void UpdateNameText(FixedString32Bytes newName)

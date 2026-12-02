@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using Bus;
 using GameManaging;
 using MyPrint;
@@ -12,7 +13,7 @@ namespace Network
     {
         [SerializeField] GameObject _playerPrefab;
         [SerializeField] Transform _spawnPoint;
-
+        
         public override void OnNetworkSpawn()
         {
             ABPrint.Print("Network Scene Loaded : ");

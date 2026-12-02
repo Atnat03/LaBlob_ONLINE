@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections;
+using System.Collections.Generic;
 using Bus;
 using Controller;
 using MyPrint;
@@ -8,7 +9,9 @@ using UI;
 using Unity.Collections;
 using Unity.Netcode;
 using Unity.Services.Lobbies;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace GameManaging
 {
@@ -19,10 +22,17 @@ namespace GameManaging
     
     public class GameManager : NetworkBusListener
     {
+        public int NumberRound => _numberOfRound;
+        
         [Header("References")]
         [SerializeField] private AudioSource _audioSource;
+
+        [Header("Rounds")]
+        [SerializeField] private int _numberOfRound = 5;
+        [SerializeField] private TextMeshProUGUI _roundText;
+        private readonly NetworkVariable<int> _currentRound = new NetworkVariable<int>(0);
         
-        [Header("Starting game")]
+        [Header("Starting game")] 
         [SerializeField] private GameObject _statingGameButton;
         private readonly NetworkVariable<bool> _isGameStarted = new NetworkVariable<bool>();
         
@@ -41,6 +51,7 @@ namespace GameManaging
         [Header("Finish Line")]
         [SerializeField] private FinishRankElement _uiRankElement;
         [SerializeField] private Transform _uiRankParent;
+        private HashSet<ulong> _playerAlreadyEnded = new HashSet<ulong>(); 
         private int _currentRank = 1;
         
         [Header("Replay")]
@@ -48,12 +59,20 @@ namespace GameManaging
         [SerializeField] private GameObject _nexRoundUI;
         [SerializeField] private Transform _spawnPosition;
         
+        [Header("End Game")]
+        [SerializeField] private GameObject _endGameUI;
+        [SerializeField] private GameObject[] _objectToDesactivateWhenEnd;
+
+        public Action OnEndGame;
+        
         public override void OnNetworkSpawn()
         {
             _currentTimer.OnValueChanged += UpdateTimer;
             _isGameStarted.OnValueChanged += UpdateGameState;
             _cooldownTimer.OnValueChanged += UpdateCooldown;
+            _currentRound.OnValueChanged += CheckEndGame;
             
+            _endGameUI.SetActive(false);
             _timerText.transform.parent.gameObject.SetActive(false);
             
             if (!IsServer)
@@ -138,6 +157,8 @@ namespace GameManaging
             {
                 _isGameStarted.Value = true;
             }
+
+            _currentRound.Value = 1;
             
             _statingGameButton.SetActive(false);
         }
@@ -168,7 +189,9 @@ namespace GameManaging
         public void PlayerPassTheLine(ulong playerId, string playerName)
         {
             if (!IsServer) return;
-            
+
+            if (!_playerAlreadyEnded.Add(playerId)) return;
+
             InvokeEvent(new AddPlayerScore_EVENT
             {
                 PlayerId = playerId,
@@ -181,9 +204,43 @@ namespace GameManaging
 
             if (IsAllPlayerAreFinished())
             {
+                NextRound();
+            }
+        }
+
+        private void NextRound()
+        {
+            _currentRound.Value++;
+            
+            if(_currentRound.Value <= _numberOfRound)
+            {
                 StartCoroutine(WaitForNextRoundRoutine());
                 _currentRank = 1;
                 _currentTimer.Value = 0;
+                _playerAlreadyEnded.Clear();
+            }
+        }
+
+        private void CheckEndGame(int previousValue, int newValue)
+        {
+            ABPrint.Print("update round value", ABColor.White);
+            _roundText.text = "Round : " + newValue + "/" + _numberOfRound;
+            
+            if (newValue > _numberOfRound)
+            {
+                EndGame();
+            }
+        }
+        
+        private void EndGame()
+        {
+            OnEndGame?.Invoke();
+            
+            _endGameUI.SetActive(true);
+
+            foreach (var o in _objectToDesactivateWhenEnd)
+            {
+                o.SetActive(false);
             }
         }
 
@@ -244,5 +301,17 @@ namespace GameManaging
         }
 
         #endregion
+
+        public void Quit()
+        {
+            NetworkManager.Singleton.Shutdown();
+            Application.Quit();
+        }
+
+        public void GoBackMenu()
+        {
+            NetworkManager.Singleton.Shutdown();
+            SceneManager.LoadScene("Lobby");
+        }
     }
 }

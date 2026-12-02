@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 2326214973677732838}
   - component: {fileID: 7357816351049719311}
   - component: {fileID: 417606654075363046}
+  - component: {fileID: 3572386289696710423}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -90,6 +91,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UI.GameManager
   ShowTopMostFoldoutHeaderGroup: 1
   _audioSource: {fileID: 5037720225504243299}
+  _numberOfRound: 0
+  _roundText: {fileID: 0}
   _statingGameButton: {fileID: 0}
   _countDownText: {fileID: 0}
   _secondeForCooldownBeforeStartTheGame: 3
@@ -108,6 +111,34 @@ MonoBehaviour:
   _timeBetweenRound: 4
   _nexRoundUI: {fileID: 0}
   _spawnPosition: {fileID: 0}
+  _endGameUI: {fileID: 0}
+  _objectToDesactivateWhenEnd:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+--- !u!114 &3572386289696710423
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 117693510694215561}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a1d06438bef4202bc86b01218fe6631, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameManaging.ScoreManager
+  ShowTopMostFoldoutHeaderGroup: 1
+  _scoreGainPerRank: 0500000004000000030000000200000001000000
+  _gameManager: {fileID: 0}
+  _uiElement: {fileID: 1927016705316750013, guid: 001399b095f193a4b91dc028041848f0, type: 3}
+  _uiElementParent: {fileID: 0}
+  _winnerName: {fileID: 0}
+  _winnerScore: {fileID: 0}
+  _otherPlayerParent: {fileID: 0}
 --- !u!1 &1669746723948545088
 GameObject:
   m_ObjectHideFlags: 0
