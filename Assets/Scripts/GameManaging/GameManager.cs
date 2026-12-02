@@ -12,6 +12,11 @@ using UnityEngine;
 
 namespace GameManaging
 {
+    public struct OnPlayerSpawn_EVENT
+    {
+        public ulong PlayerId;
+    }
+    
     public class GameManager : NetworkBusListener
     {
         [Header("References")]
@@ -160,9 +165,15 @@ namespace GameManaging
         
         #region Finish
         
-        public void PlayerPassTheLine(string playerName)
+        public void PlayerPassTheLine(ulong playerId, string playerName)
         {
             if (!IsServer) return;
+            
+            InvokeEvent(new AddPlayerScore_EVENT
+            {
+                PlayerId = playerId,
+                Rank = _currentRank
+            });
             
             ReplicateUpdateRankRpc(playerName, _currentRank, _currentTimer.Value);
             

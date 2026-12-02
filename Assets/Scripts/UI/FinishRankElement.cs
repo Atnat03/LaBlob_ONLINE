@@ -9,10 +9,10 @@ namespace UI
         [SerializeField] private TextMeshProUGUI _timeText;
         [SerializeField] private TextMeshProUGUI _nameText;
         
-        public void Setup(int rank, float time, string nom)
+        public void Setup(int rank, float time, string nom, string format = "F2")
         {
             _rankText.text = rank.ToString();
-            _timeText.text = time.ToString("F2");
+            _timeText.text = time.ToString(format);
             _nameText.text = nom;
         }
     }

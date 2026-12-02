@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using Bus;
+using GameManaging;
 using MyPrint;
 using Unity.Netcode;
 using UnityEngine;
@@ -25,6 +26,11 @@ namespace Network
             GameObject player = Instantiate(_playerPrefab, _spawnPoint.position, _spawnPoint.rotation);
                 
             player.GetComponent<NetworkObject>().SpawnAsPlayerObject(clientId);
+            
+            InvokeEvent(new OnPlayerSpawn_EVENT
+            {
+                PlayerId = clientId,
+            });
         }
 
         public override void OnNetworkDespawn()

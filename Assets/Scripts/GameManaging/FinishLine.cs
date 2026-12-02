@@ -17,7 +17,7 @@ namespace GameManaging
             if (!IsServer) return;
 
             PlayerPersonalisation personalisation = pc.GetComponent<PlayerPersonalisation>();
-            _gameManager.PlayerPassTheLine(personalisation.PlayerName);
+            _gameManager.PlayerPassTheLine(personalisation.OwnerClientId, personalisation.PlayerName);
             pc.DesactivatedPlayerRpc();
         }
     }

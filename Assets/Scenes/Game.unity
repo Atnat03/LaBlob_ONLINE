@@ -1755,11 +1755,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4943249535940767038, guid: fa5f452d2c902ff4080761498e6cb333, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 22.88322
+      value: 2.3832207
       objectReference: {fileID: 0}
     - target: {fileID: 4943249535940767038, guid: fa5f452d2c902ff4080761498e6cb333, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 17.09805
+      value: 3.8480492
       objectReference: {fileID: 0}
     - target: {fileID: 4943249535940767038, guid: fa5f452d2c902ff4080761498e6cb333, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2017,19 +2017,43 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 117693510694215561, guid: 621bf1b3e6e183a4286d462aedf1aff5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 850216006}
   m_SourcePrefab: {fileID: 100100000, guid: 621bf1b3e6e183a4286d462aedf1aff5, type: 3}
 --- !u!114 &850216004 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 417606654075363046, guid: 621bf1b3e6e183a4286d462aedf1aff5, type: 3}
   m_PrefabInstance: {fileID: 850216003}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 850216005}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dbe39f99c5ab42e48f43e7dcb7bebc2a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UI.GameManager
+--- !u!1 &850216005 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 117693510694215561, guid: 621bf1b3e6e183a4286d462aedf1aff5, type: 3}
+  m_PrefabInstance: {fileID: 850216003}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &850216006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 850216005}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a1d06438bef4202bc86b01218fe6631, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameManaging.ScoreManager
+  ShowTopMostFoldoutHeaderGroup: 1
+  _scoreGainPerRank: 0500000004000000030000000200000001000000
+  _uiElement: {fileID: 1927016705316750013, guid: 001399b095f193a4b91dc028041848f0, type: 3}
+  _uiElementParent: {fileID: 1153471517}
 --- !u!1 &913470578
 GameObject:
   m_ObjectHideFlags: 0
@@ -2484,6 +2508,68 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1860118838}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
+--- !u!1 &1153471516
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1153471517}
+  - component: {fileID: 1153471518}
+  m_Layer: 5
+  m_Name: Scores
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1153471517
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1153471516}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1672687372}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -770.2671, y: 218.41467}
+  m_SizeDelta: {x: 348.13, y: 617.7102}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1153471518
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1153471516}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59f8146938fff824cb5fd77236b75775, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.VerticalLayoutGroup
+  m_Padding:
+    m_Left: 0
+    m_Right: 0
+    m_Top: 0
+    m_Bottom: 0
+  m_ChildAlignment: 0
+  m_Spacing: 0
+  m_ChildForceExpandWidth: 1
+  m_ChildForceExpandHeight: 0
+  m_ChildControlWidth: 0
+  m_ChildControlHeight: 0
+  m_ChildScaleWidth: 0
+  m_ChildScaleHeight: 0
+  m_ReverseArrangement: 0
 --- !u!1 &1287903629
 GameObject:
   m_ObjectHideFlags: 0
@@ -3542,6 +3628,7 @@ RectTransform:
   - {fileID: 746288211}
   - {fileID: 1553422048}
   - {fileID: 1491413467}
+  - {fileID: 1153471517}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -4657,6 +4744,10 @@ PrefabInstance:
     - target: {fileID: 6952663065632184217, guid: 5359f1928d4b20948bc3a987b119cf49, type: 3}
       propertyPath: m_Name
       value: Spike
+      objectReference: {fileID: 0}
+    - target: {fileID: 6952663065632184217, guid: 5359f1928d4b20948bc3a987b119cf49, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
