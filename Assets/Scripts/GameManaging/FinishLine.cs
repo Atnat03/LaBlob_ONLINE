@@ -16,6 +16,7 @@ namespace GameManaging
             if (other.TryGetComponent(out PlayerController pc))
             {
                 _gameManager.PlayerPassTheLine(pc.NetworkObject);
+                pc.stateMachine.ChangeState(PlayerController.PlayerStates.Desactivated);
             }
         }
     }

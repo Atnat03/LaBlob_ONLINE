@@ -30,6 +30,8 @@ namespace Controller
                 _spriteRenderer.sortingOrder = 1;
                 
                 ListenToEvent<OnPlayerSendPseudo>(UpdatePseudo);
+
+                ChangeName("Player " + Random.Range(0, 100));
             }
         }
         
