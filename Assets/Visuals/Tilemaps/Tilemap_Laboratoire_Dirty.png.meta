@@ -1,0 +1,699 @@
+fileFormatVersion: 2
+guid: ab0bd1ca515db9f428cbf3f59f7846f5
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 12
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 256
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Server
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirty_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d5af7343914c70438587737e2626b10
+      internalID: 242597675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirty_1
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 768
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ceef6d2c44e6df488c51576be278716
+      internalID: -994500116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirty_2
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 768
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4770e0d02c9ff5047a6eac1ebff7fef5
+      internalID: 2046150606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirty_3
+      rect:
+        serializedVersion: 2
+        x: 765
+        y: 768
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 810d819176dd2e744bb6ba815fe0655d
+      internalID: -1123395378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirty_4
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 768
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab83631b66128da4685c3b68245f5e5a
+      internalID: -1417886760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirty_5
+      rect:
+        serializedVersion: 2
+        x: 1275
+        y: 768
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69359ed4a3f457848ada9cffd60105f6
+      internalID: 2127486369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirty_6
+      rect:
+        serializedVersion: 2
+        x: 1530
+        y: 768
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c07c09a745554b548aa1b7e25772815e
+      internalID: -363614731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirty_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1edb79be4302deb4cb10788b731443e3
+      internalID: 1945876818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirty_8
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 512
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b82c45af03b7f6e4a9936d4c9f542c76
+      internalID: 593361132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirty_9
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 512
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 217a98b5e419b404c829aab791d8dd02
+      internalID: -234975007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirty_10
+      rect:
+        serializedVersion: 2
+        x: 765
+        y: 512
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ec0925aaf186bc4a95ae01c74dc3b67
+      internalID: -952407569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirty_11
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 512
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b0d9d759865748468fc74552a8144aa
+      internalID: 240691984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirty_12
+      rect:
+        serializedVersion: 2
+        x: 1275
+        y: 512
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 10f394b467d2dc449ba7f050336b7672
+      internalID: 944507389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirty_13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4230c0cf47447cc479390d4a75ca23ad
+      internalID: 1234144412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirty_14
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 256
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b740f6c6966a3a74f80b090bdcaf0f32
+      internalID: 1979959888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirty_15
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 256
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec0d14062d3b3b94597d24c088e53f9b
+      internalID: -1345979707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirty_16
+      rect:
+        serializedVersion: 2
+        x: 765
+        y: 256
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5c5afb13ca16ff4f804938565a99977
+      internalID: 382388384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirty_17
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 256
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e1331c022547ae48a3809fff4eb0703
+      internalID: 1711268192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirty_18
+      rect:
+        serializedVersion: 2
+        x: 1275
+        y: 256
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa25dadbdb5a2634d8fbd23ba9feba74
+      internalID: -1596134500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirty_19
+      rect:
+        serializedVersion: 2
+        x: 1530
+        y: 256
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb0ad19c03dd87e4e92e527bbf0fffb3
+      internalID: -1524329570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirty_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad25f90b0c9ae8c428a261aa797c8824
+      internalID: -112915041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirty_21
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 0
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3686e03c210fac4da6b635928a1ea57
+      internalID: -1735481759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirty_22
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 0
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e69581f59f3d6774a90daa3ea17155ad
+      internalID: -731893249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirty_23
+      rect:
+        serializedVersion: 2
+        x: 765
+        y: 0
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf747273a77cb554699772822700ed57
+      internalID: -1369948839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirty_24
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 0
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5bee76065a043d9459618cf31cc82546
+      internalID: 1445407516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Tilemap_Laboratoire_Dirty_25
+      rect:
+        serializedVersion: 2
+        x: 1275
+        y: 0
+        width: 255.85715
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 79277ec10675c3c4a9696e8d378ee5c1
+      internalID: 483408674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Tilemap_Laboratoire_Dirty_0: 242597675
+      Tilemap_Laboratoire_Dirty_1: -994500116
+      Tilemap_Laboratoire_Dirty_10: -952407569
+      Tilemap_Laboratoire_Dirty_11: 240691984
+      Tilemap_Laboratoire_Dirty_12: 944507389
+      Tilemap_Laboratoire_Dirty_13: 1234144412
+      Tilemap_Laboratoire_Dirty_14: 1979959888
+      Tilemap_Laboratoire_Dirty_15: -1345979707
+      Tilemap_Laboratoire_Dirty_16: 382388384
+      Tilemap_Laboratoire_Dirty_17: 1711268192
+      Tilemap_Laboratoire_Dirty_18: -1596134500
+      Tilemap_Laboratoire_Dirty_19: -1524329570
+      Tilemap_Laboratoire_Dirty_2: 2046150606
+      Tilemap_Laboratoire_Dirty_20: -112915041
+      Tilemap_Laboratoire_Dirty_21: -1735481759
+      Tilemap_Laboratoire_Dirty_22: -731893249
+      Tilemap_Laboratoire_Dirty_23: -1369948839
+      Tilemap_Laboratoire_Dirty_24: 1445407516
+      Tilemap_Laboratoire_Dirty_25: 483408674
+      Tilemap_Laboratoire_Dirty_3: -1123395378
+      Tilemap_Laboratoire_Dirty_4: -1417886760
+      Tilemap_Laboratoire_Dirty_5: 2127486369
+      Tilemap_Laboratoire_Dirty_6: -363614731
+      Tilemap_Laboratoire_Dirty_7: 1945876818
+      Tilemap_Laboratoire_Dirty_8: 593361132
+      Tilemap_Laboratoire_Dirty_9: -234975007
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
