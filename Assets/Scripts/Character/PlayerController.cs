@@ -14,6 +14,7 @@ public class PlayerController : NetworkBehaviour
     [Header("Settings")]
     [SerializeField] float groundDetectionDistance = .5f;
     [SerializeField] float inputDeadZone = 0.3f;
+    [SerializeField] private float playerHeight;
     
     [Header("Movement")]
     [SerializeField] float moveSpeed;
@@ -114,9 +115,10 @@ public class PlayerController : NetworkBehaviour
         Debug.DrawLine(playerFeet.position, playerFeet.position  + Vector3.down * groundDetectionDistance, Color.red);
 
         _wallDetected = 0;
-        if( Physics2D.Raycast(transform.position, Vector2.right, wallDetectionDistance, ~LayerMask.GetMask("Player"))) _wallDetected = 1;
-        else if( Physics2D.Raycast(transform.position, -Vector2.right, wallDetectionDistance, ~LayerMask.GetMask("Player"))) _wallDetected = -1;
-        Debug.DrawLine(transform.position + Vector3.right * wallDetectionDistance, transform.position + Vector3.right * -wallDetectionDistance, Color.red);
+        if( Physics2D.Raycast(transform.position + Vector3.up * (playerHeight / 2), Vector2.right, wallDetectionDistance, ~LayerMask.GetMask("Player")) ||
+            Physics2D.Raycast(transform.position - Vector3.up * (playerHeight / 2), Vector2.right, wallDetectionDistance, ~LayerMask.GetMask("Player"))) _wallDetected = 1;
+        else if( Physics2D.Raycast(transform.position + Vector3.up * (playerHeight / 2), -Vector2.right, wallDetectionDistance, ~LayerMask.GetMask("Player")) ||
+                 Physics2D.Raycast(transform.position - Vector3.up * (playerHeight / 2), -Vector2.right, wallDetectionDistance, ~LayerMask.GetMask("Player"))) _wallDetected = -1;
     }
 
     private void GetInputs()
@@ -237,7 +239,7 @@ public class PlayerController : NetworkBehaviour
     }
     void OnUpdateWallHooking()
     {
-        if(_grounded)stateMachine.ChangeState(PlayerStates.Idle);
+        if(_grounded || _wallDetected == 0)stateMachine.ChangeState(PlayerStates.Idle);
         if((_horizontalInput * _wallDetected) < 0 && unsitckCoroutine == null) unsitckCoroutine = StartCoroutine(UnstickFromWallCoroutine());
     }
     void OnFixedUpdateWallHooking()
@@ -329,5 +331,13 @@ public class PlayerController : NetworkBehaviour
     }
     
     #endregion
-    
+
+    private void OnDrawGizmos()
+    {
+        Gizmos.color = Color.red;
+        
+        Gizmos.DrawLine(transform.position + Vector3.up * playerHeight / 2 + Vector3.right * wallDetectionDistance, transform.position + Vector3.up * playerHeight / 2 - Vector3.right * wallDetectionDistance);
+        Gizmos.DrawLine(transform.position - Vector3.up * playerHeight / 2 + Vector3.right * wallDetectionDistance, transform.position - Vector3.up * playerHeight / 2 - Vector3.right * wallDetectionDistance);
+
+    }
 }
