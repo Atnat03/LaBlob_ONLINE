@@ -54,6 +54,11 @@ namespace GameManaging
         private HashSet<ulong> _playerAlreadyEnded = new HashSet<ulong>(); 
         private int _currentRank = 1;
         
+        [Header("Timeout")]
+        [SerializeField] private float _timeOutWhenFirstPassLine = 10;
+        [SerializeField] private TextMeshProUGUI _timeoutText;
+        private readonly NetworkVariable<float> _timeOutTimer = new NetworkVariable<float>();
+        
         [Header("Replay")]
         [SerializeField] private float _timeBetweenRound = 3f;
         [SerializeField] private GameObject _nexRoundUI;
@@ -71,6 +76,7 @@ namespace GameManaging
             _isGameStarted.OnValueChanged += UpdateGameState;
             _cooldownTimer.OnValueChanged += UpdateCooldown;
             _currentRound.OnValueChanged += CheckEndGame;
+            _timeOutTimer.OnValueChanged += UpdateTimeoutTimer;
             
             _endGameUI.SetActive(false);
             _timerText.transform.parent.gameObject.SetActive(false);
@@ -140,6 +146,29 @@ namespace GameManaging
             if (!_isGameStarted.Value) return;
 
             _currentTimer.Value += Time.deltaTime;
+
+            if (_currentRank > 1 && _timeOutTimer.Value > 0)
+            {
+                _timeOutTimer.Value -= Time.deltaTime;
+
+                if (_timeOutTimer.Value <= 0)
+                {
+                    TimeOutForTheLastPlayers();
+                }
+            }
+        }
+
+        private void TimeOutForTheLastPlayers()
+        {
+            foreach (KeyValuePair<ulong, NetworkClient> player in NetworkManager.Singleton.ConnectedClients)
+            {
+                if (player.Value.PlayerObject.TryGetComponent(out PlayerController controller))
+                {
+                    controller.DesactivatedPlayerRpc();
+                }
+            }
+            
+            NextRound();
         }
 
         #region Game States
@@ -192,6 +221,11 @@ namespace GameManaging
 
             if (!_playerAlreadyEnded.Add(playerId)) return;
 
+            if (_currentRank == 1)
+            {
+                _timeOutTimer.Value = _timeOutWhenFirstPassLine;
+            }
+            
             InvokeEvent(new AddPlayerScore_EVENT
             {
                 PlayerId = playerId,
@@ -294,13 +328,26 @@ namespace GameManaging
             FinishRankElement instanceUI = Instantiate(_uiRankElement, _uiRankParent);
             instanceUI.Setup(rank, time, playerName.Value);
         }
-
+        
+        
         private bool IsAllPlayerAreFinished()
         {
             return _currentRank > NetworkManager.Singleton.ConnectedClients.Count;
         }
 
         #endregion
+        
+        #region Timeout
+        
+        private void UpdateTimeoutTimer(float previousValue, float newValue)
+        {
+            _timeoutText.gameObject.SetActive(newValue > 0);
+            _timeoutText.text = "End of the round in " + newValue.ToString("F1");
+        }
+        
+        #endregion        
+        
+        #region End Game UI Button
 
         public void Quit()
         {
@@ -313,5 +360,6 @@ namespace GameManaging
             NetworkManager.Singleton.Shutdown();
             SceneManager.LoadScene("Lobby");
         }
+        #endregion
     }
 }
