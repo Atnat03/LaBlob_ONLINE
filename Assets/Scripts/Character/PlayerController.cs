@@ -31,6 +31,9 @@ public class PlayerController : NetworkBehaviour
     [SerializeField] private Vector2 wallHookVector;
     [SerializeField] private Vector2 wallJumpVector;
     [SerializeField] private Vector2 wallLeapVector;
+    [SerializeField] private float dashSpeed = 25;
+    [SerializeField] private float dashDuration = .2f;
+    [SerializeField] private float dashCooldown = .5f;
     
     public enum PlayerStates
     {
@@ -38,6 +41,7 @@ public class PlayerController : NetworkBehaviour
         Walking,
         Falling,
         WallHooking,
+        Dashing,
         Desactivated
     }
     
@@ -50,6 +54,8 @@ public class PlayerController : NetworkBehaviour
     private bool _justJumped;
     private int _wallDetected;
     private bool _justUnstickedFromWall;
+    private bool _hasDash;
+    private bool _inDashCooldown;
     
 
     public override void OnNetworkSpawn()
@@ -86,6 +92,14 @@ public class PlayerController : NetworkBehaviour
             onFixedUpdate: OnFixedUpdateWallHooking,
             onExit: OnExitWallHooking
             ));
+
+        stateMachine.Add(new State<PlayerStates>(
+            PlayerStates.Dashing,
+            onEnter: OnEnterDashing,
+            onUpdate: OnUpdateDashing,
+            onFixedUpdate: OnFixedUpdateDashing,
+            onExit: OnExitDashing
+            ));
         
         stateMachine.Add(new State<PlayerStates>(
             PlayerStates.Desactivated,
@@ -103,11 +117,13 @@ public class PlayerController : NetworkBehaviour
     private void OnEnable()
     {
         playerInput.actions["Jump"].performed += Jump;
+        playerInput.actions["Dash"].performed += Dash;
     }
 
     void OnDisable()
     {
         playerInput.actions["Jump"].performed -= Jump;
+        playerInput.actions["Dash"].performed -= Dash;
     }
 
     void Update()
@@ -135,7 +151,9 @@ public class PlayerController : NetworkBehaviour
 
     private void GetInputs()
     {
-        _horizontalInput = playerInput.actions["Move"].ReadValue<Vector2>().x;
+        _horizontalInput = 0;
+        float rawInput = playerInput.actions["Move"].ReadValue<Vector2>().x;
+        if(Mathf.Abs(rawInput) > 0.3f) _horizontalInput = rawInput;
     }
     
     private void UpdateAnimator()
@@ -147,7 +165,7 @@ public class PlayerController : NetworkBehaviour
         animator.SetBool("Grounded" , _grounded);
 
         Vector3 modelScale = modelTransform.localScale;
-        modelScale.x *= modelTransform.localScale.x * _horizontalInput > 0 ? 1f : -1f;
+        modelScale.x *= modelTransform.localScale.x * _horizontalInput >= 0 ? 1f : -1f;
         modelTransform.localScale = modelScale;
     }
 
@@ -175,6 +193,8 @@ public class PlayerController : NetworkBehaviour
         {
             Jump();
         }
+
+        if (_grounded) _hasDash = true;
     }
 
     void OnUpdateIdle()
@@ -306,6 +326,52 @@ public class PlayerController : NetworkBehaviour
     
     #endregion
 
+    #region Dashing
+
+    float _elapsedTimeInDash = 0;
+    private float _dashDirection;
+    void OnEnterDashing()
+    {
+        _elapsedTimeInDash = 0;
+        if (_horizontalInput != 0)
+        {
+            _dashDirection = _horizontalInput > 0 ? 1 : -1;
+        }
+        else
+        {
+            _dashDirection = modelTransform.localScale.x;
+        }
+    }
+
+    void OnUpdateDashing()
+    {
+        _elapsedTimeInDash +=  Time.deltaTime;
+        if (_elapsedTimeInDash >= dashDuration)
+        {
+            stateMachine.ChangeState(PlayerStates.Idle);
+        }
+    }
+
+    void OnFixedUpdateDashing()
+    {
+        rb.linearVelocity = new Vector2(_dashDirection * dashSpeed, 0);
+    }
+
+    void OnExitDashing(State<PlayerStates> nextState)
+    {
+        StartCoroutine(DashCoolDownCoroutine());
+        rb.linearVelocity = new Vector2(_dashDirection * maxAirSpeed, 0);
+    }
+
+    IEnumerator DashCoolDownCoroutine()
+    {
+        _inDashCooldown = true;
+        yield return new WaitForSeconds(dashCooldown);
+        _inDashCooldown = false;
+    }
+
+    #endregion
+
     #region Desactivated
 
     [Rpc(SendTo.Everyone)]
@@ -367,6 +433,19 @@ public class PlayerController : NetworkBehaviour
         _jumpBuffered = true;
         yield return new WaitForSeconds(jumpBuffering);
         _jumpBuffered = false;
+    }
+    
+    void Dash(InputAction.CallbackContext context) => Dash();
+
+    void Dash()
+    {
+        if ((stateMachine.currentState.iD == PlayerStates.Idle ||
+             stateMachine.currentState.iD == PlayerStates.Walking ||
+             stateMachine.currentState.iD == PlayerStates.Falling) &&
+            _hasDash && !_inDashCooldown)
+        {
+            stateMachine.ChangeState(PlayerStates.Dashing);
+        }
     }
     
     #endregion
