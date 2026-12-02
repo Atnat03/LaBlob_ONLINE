@@ -561,8 +561,9 @@ GameObject:
   - component: {fileID: 8817947198177052935}
   - component: {fileID: 632894491130789018}
   - component: {fileID: 4229102861112634499}
+  - component: {fileID: 5592984016704894919}
   m_Layer: 3
-  m_Name: PlayerTest
+  m_Name: Player
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -663,7 +664,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 2267636556
+  GlobalObjectIdHash: 2783283000
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -708,9 +709,9 @@ MonoBehaviour:
   SyncPositionX: 1
   SyncPositionY: 1
   SyncPositionZ: 1
-  SyncRotAngleX: 1
-  SyncRotAngleY: 1
-  SyncRotAngleZ: 1
+  SyncRotAngleX: 0
+  SyncRotAngleY: 0
+  SyncRotAngleZ: 0
   SyncScaleX: 0
   SyncScaleY: 0
   SyncScaleZ: 0
@@ -815,3 +816,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Controller.PlayerControllerActivation
   ShowTopMostFoldoutHeaderGroup: 1
   _playerController: {fileID: 632894491130789018}
+--- !u!114 &5592984016704894919
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9207338926072306241}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8547b17eb5e4adb4e81c9b36636767c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ReviveComponent
+  ShowTopMostFoldoutHeaderGroup: 1
+  LastCheckpointPos: {x: 0, y: 0}
+  revivePosOffset: {x: 0, y: 1}
+  _rb: {fileID: 3644769407845098303}

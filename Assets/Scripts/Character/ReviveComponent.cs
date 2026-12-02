@@ -6,8 +6,10 @@ public class ReviveComponent : NetworkBusListener
 {
     public Vector2 LastCheckpointPos;
     public Vector2 revivePosOffset;
+
+    [SerializeField] private Rigidbody2D _rb;
     
-    void Awake()
+    public override void OnNetworkSpawn()
     {
         SetRevivePos(transform.position);
         ListenToEvent<OnPlayerDeathEvent>(OnDeathEvent);
@@ -24,23 +26,16 @@ public class ReviveComponent : NetworkBusListener
         }
     }
     
-    
-    
     void OnTriggerEnter2D(Collider2D other)
     {
+        if (!IsOwner) return;
         
-        if (!IsServer) return;
-        Debug.Log("JEFERETOURNERMEBATTRE");
         if (other.CompareTag("Spike"))
         {
-            if (other.TryGetComponent(out NetworkObject netPlayer))
-            {
-                SendDeathInfoRpc(RpcTarget.Single(netPlayer.OwnerClientId, RpcTargetUse.Temp));
-
-            }
+            transform.position = LastCheckpointPos;
+            _rb.linearVelocity = Vector3.zero;
         }
     }
-
 
     [Rpc(SendTo.SpecifiedInParams)]
     void SendDeathInfoRpc(RpcParams param= default)

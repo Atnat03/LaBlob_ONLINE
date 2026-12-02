@@ -308,7 +308,6 @@ public class PlayerController : NetworkBehaviour
 
     void Jump()
     {
-        
         if (stateMachine.currentState.iD == PlayerStates.WallHooking)
         {
             if(_horizontalInput == 0) WallJump(wallJumpVector);
