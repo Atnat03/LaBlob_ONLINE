@@ -687,14 +687,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 2783283000
-  InScenePlacedSourceGlobalObjectIdHash: 0
+  GlobalObjectIdHash: 1863526694
+  InScenePlacedSourceGlobalObjectIdHash: 2267636556
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
   Ownership: 1
   AlwaysReplicateAsRoot: 0
   SynchronizeTransform: 1
-  m_InScenePlaced: 0
+  m_InScenePlaced: 1
   ActiveSceneSynchronization: 0
   SceneMigrationSynchronization: 0
   SpawnWithObservers: 1
@@ -816,10 +816,10 @@ MonoBehaviour:
   inputDeadZone: 0.3
   playerHeight: 1.5
   moveSpeed: 10
-  jumpForce: 4
-  airMoveSpeed: 15
-  maxAirSpeed: 12
-  coyoteTime: 0.2
+  jumpForce: 10
+  airMoveSpeed: 17
+  maxAirSpeed: 15
+  coyoteTime: 3
   jumpBuffering: 0.2
   wallDetectionDistance: 0.7
   wallSlideDownwardForce: 0.5
@@ -827,6 +827,9 @@ MonoBehaviour:
   wallHookVector: {x: 2, y: 6}
   wallJumpVector: {x: 4, y: 4}
   wallLeapVector: {x: 6, y: 5}
+  dashSpeed: 25
+  dashDuration: 0.2
+  dashCooldown: 0.5
 --- !u!114 &4229102861112634499
 MonoBehaviour:
   m_ObjectHideFlags: 0
