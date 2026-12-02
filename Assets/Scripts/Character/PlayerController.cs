@@ -227,7 +227,7 @@ public class PlayerController : NetworkBehaviour
         if (_grounded)
         {
             _hasDash = true;
-            landParticles.Play();
+            PlayLandParticleRpc();
         }
     }
 
@@ -427,6 +427,10 @@ public class PlayerController : NetworkBehaviour
 
     void Jump()
     {
+        if (!IsOwner)   
+        {
+            return;
+        }
         if (stateMachine.currentState.iD == PlayerStates.WallHooking)
         {
             if(_horizontalInput == 0) WallJump(wallJumpVector);
@@ -435,7 +439,7 @@ public class PlayerController : NetworkBehaviour
         }
         else if (_grounded || _coyoteTimed)
         {
-            jumpDustParticles.Play();
+            PlayJumpDustParticleRpc();
             stateMachine.ChangeState(PlayerStates.Falling);
             rb.linearVelocityY = 0;
             rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
@@ -450,11 +454,24 @@ public class PlayerController : NetworkBehaviour
 
     void WallJump(Vector2 projectionVector)
     {
-        jumpDustParticles.Play();
+        PlayJumpDustParticleRpc();
         stateMachine.ChangeState(PlayerStates.Falling);
         rb.linearVelocityY = 0;
         rb.AddForce(new Vector2(projectionVector.x * -_wallDetected, projectionVector.y), ForceMode2D.Impulse);
         StartCoroutine(JustUnsticked());
+    }
+
+
+    [Rpc(SendTo.Everyone)]
+    void PlayJumpDustParticleRpc()
+    {
+        jumpDustParticles.Play();
+    }
+    
+    [Rpc(SendTo.Everyone)]
+    void PlayLandParticleRpc()
+    {
+        landParticles.Play();
     }
 
     IEnumerator JustJumpedCoroutine()
