@@ -296,6 +296,11 @@ public class PlayerController : NetworkBusListener
             stateMachine.ChangeState(PlayerStates.Falling);
         }
 
+        if (_horizontalInput == 0)
+        {
+            stateMachine.ChangeState(PlayerStates.Idle);
+        }
+
         if (!audioSource.isPlaying)
         {
             audioSource.clip = walk;
