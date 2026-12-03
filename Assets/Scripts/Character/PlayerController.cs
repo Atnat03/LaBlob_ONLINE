@@ -1,11 +1,13 @@
 using System;
 using System.Collections;
+using Bus;
+using UI;
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Random = UnityEngine.Random;
 
-public class PlayerController : NetworkBehaviour
+public class PlayerController : NetworkBusListener
 {
     [Header("References")]
     [SerializeField] PlayerInput playerInput;
@@ -80,6 +82,8 @@ public class PlayerController : NetworkBehaviour
 
         base.OnNetworkSpawn();
         
+        ListenToEvent<OnGameStateUpdate_EVENT>(UpdateRigidbody);
+        
         stateMachine.Add( new State<PlayerStates>(
             PlayerStates.Idle,
             onEnter: OnEnterIdle,
@@ -126,6 +130,11 @@ public class PlayerController : NetworkBehaviour
         stateMachine.ChangeState(PlayerStates.Idle);
         
         animator.SetBool("isDead" , false);
+    }
+
+    private void UpdateRigidbody(OnGameStateUpdate_EVENT data)
+    {
+        rb.simulated = data.IsRunning;
     }
 
     #region unityFunctions
