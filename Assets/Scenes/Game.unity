@@ -832,6 +832,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManaging.LDSpawner
   ShowTopMostFoldoutHeaderGroup: 1
   _ldList:
+  - LDPrefab: {fileID: 5001531340588830480, guid: 42b8f6a8ddad2a948aefc6b7379ecc7a, type: 3}
+    LDParent: {fileID: 972996581}
   - LDPrefab: {fileID: 1868371061439531807, guid: 7e5534de8dffddb428ae570e085dfeb9, type: 3}
     LDParent: {fileID: 248203209}
   _gameManager: {fileID: 850216004}
