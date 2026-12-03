@@ -3,6 +3,7 @@ using System.Collections;
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Random = UnityEngine.Random;
 
 public class PlayerController : NetworkBehaviour
 {
@@ -12,8 +13,18 @@ public class PlayerController : NetworkBehaviour
     [SerializeField] private Rigidbody2D rb;
     [SerializeField] private Animator animator;
     [SerializeField] private Transform modelTransform;
+    
+    [Header("FeedbacksVFXs")]
     [SerializeField] private ParticleSystem landParticles;
     [SerializeField] private ParticleSystem jumpDustParticles;
+
+    [Header("Feedbacks sons")]
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip walk;
+    [SerializeField] private AudioClip jump;
+    [SerializeField] private AudioClip dash;
+    [SerializeField] private AudioClip land;
+    
     
     [Header("Settings")]
     [SerializeField] float groundDetectionDistance = .5f;
@@ -236,6 +247,9 @@ public class PlayerController : NetworkBehaviour
         {
             _hasDash = true;
             PlayLandParticleRpc();
+            audioSource.clip = land;
+            audioSource.pitch = Random.Range(0.9f, 1.1f);
+            audioSource.Play();
         }
     }
 
@@ -271,6 +285,13 @@ public class PlayerController : NetworkBehaviour
         if(!_grounded)
         {
             stateMachine.ChangeState(PlayerStates.Falling);
+        }
+
+        if (!audioSource.isPlaying)
+        {
+            audioSource.clip = walk;
+            audioSource.pitch = Random.Range(0.9f, 1.1f);
+            audioSource.Play();
         }
     }
 
@@ -338,6 +359,9 @@ public class PlayerController : NetworkBehaviour
     void OnEnterWallHooking()
     {
         rb.gravityScale = wallSlideDownwardForce;
+        audioSource.clip = land;
+        audioSource.pitch = Random.Range(0.9f, 1.1f);
+        audioSource.Play();
     }
     void OnUpdateWallHooking()
     {
@@ -398,6 +422,10 @@ public class PlayerController : NetworkBehaviour
         {
             _dashDirection = modelTransform.localScale.x;
         }
+        
+        audioSource.clip = dash;
+        audioSource.pitch = Random.Range(0.9f, 1.1f);
+        audioSource.Play();
     }
 
     void OnUpdateDashing()
@@ -462,6 +490,9 @@ public class PlayerController : NetworkBehaviour
         }
         else if (_grounded || _coyoteTimed)
         {
+            audioSource.clip = jump;
+            audioSource.pitch = Random.Range(0.9f, 1.1f);
+            audioSource.Play();
             PlayJumpDustParticleRpc();
             stateMachine.ChangeState(PlayerStates.Falling);
             rb.linearVelocityY = 0;
@@ -477,6 +508,9 @@ public class PlayerController : NetworkBehaviour
 
     void WallJump(Vector2 projectionVector)
     {
+        audioSource.clip = jump;
+        audioSource.pitch = Random.Range(0.9f, 1.1f);
+        audioSource.Play();
         PlayJumpDustParticleRpc();
         stateMachine.ChangeState(PlayerStates.Falling);
         rb.linearVelocityY = 0;
