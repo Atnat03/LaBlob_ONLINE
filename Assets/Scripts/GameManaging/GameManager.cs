@@ -171,8 +171,6 @@ namespace GameManaging
 
         private void TimeOutForTheLastPlayers()
         {
-            PlayTimeoutSoundRpc();
-            
             foreach (KeyValuePair<ulong, NetworkClient> player in NetworkManager.Singleton.ConnectedClients)
             {
                 if (player.Value.PlayerObject.TryGetComponent(out PlayerController controller))
@@ -266,6 +264,8 @@ namespace GameManaging
         private void NextRound()
         {
             _currentRound.Value++;
+            
+            PlayTimeoutSoundRpc();
             
             if(_currentRound.Value <= _numberOfRound)
             {
@@ -374,7 +374,6 @@ namespace GameManaging
             if (newValue <= _timeOutWhenFirstPassLine / 2 && !_timeoutSoundComingAlreadyCalled && newValue >= 0)
             {
                 _timeoutSoundComingAlreadyCalled = true;
-                _audioSource.PlayOneShot(_timeoutComingClip);
             }
 
             if (newValue < 0)
