@@ -1563,7 +1563,7 @@ GameObject:
   - component: {fileID: 5592984016704894919}
   m_Layer: 3
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1664,14 +1664,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 1863526694
+  GlobalObjectIdHash: 2267636556
   InScenePlacedSourceGlobalObjectIdHash: 2267636556
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
   Ownership: 1
   AlwaysReplicateAsRoot: 0
   SynchronizeTransform: 1
-  m_InScenePlaced: 1
+  m_InScenePlaced: 0
   ActiveSceneSynchronization: 0
   SceneMigrationSynchronization: 0
   SpawnWithObservers: 1
@@ -1794,11 +1794,12 @@ MonoBehaviour:
   groundDetectionDistance: 0.1
   inputDeadZone: 0.3
   playerHeight: 1.5
-  gravityAccentuation: 0
+  gravityAccentuation: 10
   moveSpeed: 10
-  jumpForce: 10
+  jumpForce: 15
   airMoveSpeed: 17
   maxAirSpeed: 15
+  fastFallImpulse: 20
   coyoteTime: 3
   jumpBuffering: 0.2
   wallDetectionDistance: 0.7
