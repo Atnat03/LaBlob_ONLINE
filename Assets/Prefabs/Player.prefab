@@ -1665,7 +1665,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 2267636556
+  GlobalObjectIdHash: 2783283000
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -1795,6 +1795,7 @@ MonoBehaviour:
   groundDetectionDistance: 0.1
   inputDeadZone: 0.3
   playerHeight: 1.5
+  gravityAccentuation: 0
   moveSpeed: 10
   jumpForce: 4
   airMoveSpeed: 15
