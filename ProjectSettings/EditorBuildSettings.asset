@@ -14,10 +14,10 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/MiniBoucle.unity
     guid: c77b22efc2a7ecf40b19ccb924fcc53c
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/LD1.unity
     guid: a2539f13134d8f8458fbd271d3f72511
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/LD2.unity
     guid: e284b89175050574ca7afde4a4b98019
   m_configObjects:

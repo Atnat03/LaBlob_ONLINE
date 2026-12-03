@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class BackgroundPlayerSpawner : MonoBehaviour
@@ -25,7 +26,7 @@ public class BackgroundPlayerSpawner : MonoBehaviour
             _players.Add(Instantiate(playerPrefab, spawnpoint.position, spawnpoint.rotation));
         }
 
-        foreach (var player in _players)
+        foreach (var player in _players.ToList())
         {
             if (player.transform.position.x > endPoint.position.x)
             {

@@ -425,6 +425,7 @@ public class PlayerController : NetworkBusListener
 
     float _elapsedTimeInDash = 0;
     private float _dashDirection;
+    
     void OnEnterDashing()
     {
         _elapsedTimeInDash = 0;
