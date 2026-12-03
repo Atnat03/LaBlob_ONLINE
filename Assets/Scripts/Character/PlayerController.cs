@@ -12,17 +12,21 @@ public class PlayerController : NetworkBehaviour
     [SerializeField] private Rigidbody2D rb;
     [SerializeField] private Animator animator;
     [SerializeField] private Transform modelTransform;
+    [SerializeField] private ParticleSystem landParticles;
+    [SerializeField] private ParticleSystem jumpDustParticles;
     
     [Header("Settings")]
     [SerializeField] float groundDetectionDistance = .5f;
     [SerializeField] float inputDeadZone = 0.3f;
     [SerializeField] private float playerHeight;
-    
-    [Header("Movement")]
+
+    [Header("Movement")] 
+    [SerializeField] private float gravityAccentuation;
     [SerializeField] float moveSpeed;
     [SerializeField] float jumpForce;
     [SerializeField] private float airMoveSpeed;
     [SerializeField] private float maxAirSpeed;
+    [SerializeField] private float fastFallImpulse;
     [SerializeField] private float coyoteTime;
     [SerializeField] private float jumpBuffering;
     [SerializeField] private float wallDetectionDistance;
@@ -47,6 +51,7 @@ public class PlayerController : NetworkBehaviour
     
     public StateMachine<PlayerStates> stateMachine = new StateMachine<PlayerStates>();
     private float _horizontalInput;
+    private float _verticalInput;
     bool _grounded;
     RaycastHit2D _groundHit;
     private bool _jumpBuffered;
@@ -82,7 +87,8 @@ public class PlayerController : NetworkBehaviour
             PlayerStates.Falling,
             onEnter: OnEnterFalling,
             onUpdate: OnUpdateFalling,
-            onFixedUpdate: OnFixedUpdateFalling
+            onFixedUpdate: OnFixedUpdateFalling,
+            onExit: OnExitFalling
             ));
         
         stateMachine.Add(new State<PlayerStates>(
@@ -131,7 +137,15 @@ public class PlayerController : NetworkBehaviour
         if(!IsOwner) return;
         GetInputs();
         GetSituation();
-        UpdateAnimator();
+        UpdateAnimatorRpc(new AnimtorData
+        {
+            speed =  Mathf.Abs(rb.linearVelocityX),
+            verticalSpeed = rb.linearVelocityY,
+            isFalling = stateMachine.currentState.iD == PlayerStates.Falling,
+            slidingOnWall =  stateMachine.currentState.iD == PlayerStates.WallHooking,
+            Grounded = _grounded,
+            horizontalInput = _horizontalInput
+        });
         
         stateMachine.Update();
     }
@@ -154,19 +168,43 @@ public class PlayerController : NetworkBehaviour
         _horizontalInput = 0;
         float rawInput = playerInput.actions["Move"].ReadValue<Vector2>().x;
         if(Mathf.Abs(rawInput) > 0.3f) _horizontalInput = rawInput;
+
+        _verticalInput = 0;
+        rawInput = playerInput.actions["Move"].ReadValue<Vector2>().y;
+        if(Mathf.Abs(rawInput) > 0.3f) _verticalInput = rawInput;
     }
     
-    private void UpdateAnimator()
+    [Rpc(SendTo.Everyone)]
+    private void UpdateAnimatorRpc(AnimtorData data)
     {
-        animator.SetFloat("speed", Mathf.Abs(rb.linearVelocityX));
-        animator.SetFloat("verticalSpeed", rb.linearVelocityY);
-        animator.SetBool("isFalling" , stateMachine.currentState.iD == PlayerStates.Falling);
-        animator.SetBool("slidingOnWall" , stateMachine.currentState.iD == PlayerStates.WallHooking);
-        animator.SetBool("Grounded" , _grounded);
+        animator.SetFloat("speed", data.speed);
+        animator.SetFloat("verticalSpeed", data.verticalSpeed);
+        animator.SetBool("isFalling" , data.isFalling);
+        animator.SetBool("slidingOnWall" , data.slidingOnWall);
+        animator.SetBool("Grounded" , data.Grounded);
 
         Vector3 modelScale = modelTransform.localScale;
-        modelScale.x *= modelTransform.localScale.x * _horizontalInput >= 0 ? 1f : -1f;
+        modelScale.x *= modelTransform.localScale.x * data.horizontalInput >= 0 ? 1f : -1f;
         modelTransform.localScale = modelScale;
+    }
+
+    private struct AnimtorData : INetworkSerializable
+    {
+        public float speed;
+        public float verticalSpeed;
+        public bool isFalling;
+        public bool slidingOnWall;
+        public bool Grounded;
+        public float horizontalInput;
+        public void NetworkSerialize<T>(BufferSerializer<T> serializer) where T : IReaderWriter
+        {
+            serializer.SerializeValue(ref speed);
+            serializer.SerializeValue(ref verticalSpeed);
+            serializer.SerializeValue(ref isFalling);
+            serializer.SerializeValue(ref slidingOnWall);
+            serializer.SerializeValue(ref Grounded);
+            serializer.SerializeValue(ref horizontalInput);
+        }
     }
 
     void FixedUpdate()
@@ -194,7 +232,11 @@ public class PlayerController : NetworkBehaviour
             Jump();
         }
 
-        if (_grounded) _hasDash = true;
+        if (_grounded)
+        {
+            _hasDash = true;
+            PlayLandParticleRpc();
+        }
     }
 
     void OnUpdateIdle()
@@ -240,6 +282,8 @@ public class PlayerController : NetworkBehaviour
     #endregion
     
     #region Falling
+
+    private bool _fastFalled;
     void OnEnterFalling()
     {
         if(stateMachine.previousState.iD == PlayerStates.Walking) StartCoroutine(CoyoteTimeCoroutine());
@@ -256,6 +300,13 @@ public class PlayerController : NetworkBehaviour
         {
             stateMachine.ChangeState(PlayerStates.WallHooking);
         }
+
+        if (_verticalInput < 0 && !_fastFalled)
+        {
+            rb.linearVelocityY = 0f;
+            rb.AddForce( - Vector2.up * fastFallImpulse , ForceMode2D.Impulse);
+            _fastFalled = true;
+        }
     }
 
     void OnFixedUpdateFalling()
@@ -264,6 +315,12 @@ public class PlayerController : NetworkBehaviour
         {
             rb.AddForce(Vector2.right * (_horizontalInput * airMoveSpeed), ForceMode2D.Force);
         }
+        rb.AddForce(Vector2.down * gravityAccentuation, ForceMode2D.Force);
+    }
+
+    void OnExitFalling(State<PlayerStates> nextState)
+    {
+        _fastFalled = false;
     }
 
     IEnumerator CoyoteTimeCoroutine()
@@ -393,6 +450,10 @@ public class PlayerController : NetworkBehaviour
 
     void Jump()
     {
+        if (!IsOwner)   
+        {
+            return;
+        }
         if (stateMachine.currentState.iD == PlayerStates.WallHooking)
         {
             if(_horizontalInput == 0) WallJump(wallJumpVector);
@@ -401,6 +462,7 @@ public class PlayerController : NetworkBehaviour
         }
         else if (_grounded || _coyoteTimed)
         {
+            PlayJumpDustParticleRpc();
             stateMachine.ChangeState(PlayerStates.Falling);
             rb.linearVelocityY = 0;
             rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
@@ -415,10 +477,24 @@ public class PlayerController : NetworkBehaviour
 
     void WallJump(Vector2 projectionVector)
     {
+        PlayJumpDustParticleRpc();
         stateMachine.ChangeState(PlayerStates.Falling);
         rb.linearVelocityY = 0;
         rb.AddForce(new Vector2(projectionVector.x * -_wallDetected, projectionVector.y), ForceMode2D.Impulse);
         StartCoroutine(JustUnsticked());
+    }
+
+
+    [Rpc(SendTo.Everyone)]
+    void PlayJumpDustParticleRpc()
+    {
+        jumpDustParticles.Play();
+    }
+    
+    [Rpc(SendTo.Everyone)]
+    void PlayLandParticleRpc()
+    {
+        landParticles.Play();
     }
 
     IEnumerator JustJumpedCoroutine()

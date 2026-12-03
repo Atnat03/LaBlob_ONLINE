@@ -3,13 +3,10 @@ using System.Collections;
 using System.Collections.Generic;
 using Bus;
 using Controller;
-using MyPrint;
 using TMPro;
 using UI;
 using Unity.Collections;
 using Unity.Netcode;
-using Unity.Services.Lobbies;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -40,7 +37,6 @@ namespace GameManaging
         [SerializeField] private TextMeshProUGUI _countDownText;
         [SerializeField] private int _secondeForCooldownBeforeStartTheGame = 5;
         [SerializeField] private Color[] _cooldownTextColors;
-        [SerializeField] private AudioClip[] _cooldownSounds;
         private int _lastPlayedSecond = -1;
         private readonly NetworkVariable<float> _cooldownTimer = new NetworkVariable<float>();
         
@@ -54,6 +50,11 @@ namespace GameManaging
         private HashSet<ulong> _playerAlreadyEnded = new HashSet<ulong>(); 
         private int _currentRank = 1;
         
+        [Header("Timeout")]
+        [SerializeField] private float _timeOutWhenFirstPassLine = 10;
+        [SerializeField] private TextMeshProUGUI _timeoutText;
+        private readonly NetworkVariable<float> _timeOutTimer = new NetworkVariable<float>();
+        
         [Header("Replay")]
         [SerializeField] private float _timeBetweenRound = 3f;
         [SerializeField] private GameObject _nexRoundUI;
@@ -63,6 +64,15 @@ namespace GameManaging
         [SerializeField] private GameObject _endGameUI;
         [SerializeField] private GameObject[] _objectToDesactivateWhenEnd;
 
+        [Header("Sound")] 
+        [SerializeField] private AudioSource _musiqueSource;
+        [SerializeField] private AudioClip[] _cooldownSounds;
+        [SerializeField] private AudioClip _gameOverClip;
+        [SerializeField] private AudioClip _playerFinishClip;
+        [SerializeField] private AudioClip _timeoutComingClip;
+        [SerializeField] private AudioClip _timeoutTriggerClip;
+        private bool _timeoutSoundComingAlreadyCalled = false;
+        
         public Action OnEndGame;
         
         public override void OnNetworkSpawn()
@@ -71,6 +81,7 @@ namespace GameManaging
             _isGameStarted.OnValueChanged += UpdateGameState;
             _cooldownTimer.OnValueChanged += UpdateCooldown;
             _currentRound.OnValueChanged += CheckEndGame;
+            _timeOutTimer.OnValueChanged += UpdateTimeoutTimer;
             
             _endGameUI.SetActive(false);
             _timerText.transform.parent.gameObject.SetActive(false);
@@ -82,6 +93,7 @@ namespace GameManaging
             else
             {
                 _currentTimer.Value = 0;
+                _isGameStarted.Value = false;
             }
         }
 
@@ -101,7 +113,10 @@ namespace GameManaging
 
             if (currentSecond != _lastPlayedSecond)
             {
-                AudioClip clip = currentSecond == 0 ? _cooldownSounds[1] : _cooldownSounds[0];
+                int soundIndex = currentSecond == 0 ? 0 : _secondeForCooldownBeforeStartTheGame - currentSecond + 1;
+
+                AudioClip clip = _cooldownSounds[soundIndex];
+
                 _audioSource.PlayOneShot(clip);
 
                 _lastPlayedSecond = currentSecond;
@@ -112,6 +127,8 @@ namespace GameManaging
         {
             _timerText.transform.parent.gameObject.SetActive(newValue);
             InvokeEvent(new OnGameStateUpdate_EVENT { IsRunning = newValue, });
+
+            _musiqueSource.pitch = newValue ? 1f : 0.75f;
         }
 
         private void UpdateTimer(float previousValue, float newValue)
@@ -140,8 +157,39 @@ namespace GameManaging
             if (!_isGameStarted.Value) return;
 
             _currentTimer.Value += Time.deltaTime;
+
+            if (_currentRank > 1 && _timeOutTimer.Value > 0)
+            {
+                _timeOutTimer.Value -= Time.deltaTime;
+
+                if (_timeOutTimer.Value <= 0)
+                {
+                    TimeOutForTheLastPlayers();
+                }
+            }
         }
 
+        private void TimeOutForTheLastPlayers()
+        {
+            PlayTimeoutSoundRpc();
+            
+            foreach (KeyValuePair<ulong, NetworkClient> player in NetworkManager.Singleton.ConnectedClients)
+            {
+                if (player.Value.PlayerObject.TryGetComponent(out PlayerController controller))
+                {
+                    controller.DesactivatedPlayerRpc();
+                }
+            }
+            
+            NextRound();
+        }
+
+        [Rpc(SendTo.Everyone)]
+        private void PlayTimeoutSoundRpc()
+        {
+            _audioSource.PlayOneShot(_timeoutTriggerClip);
+        }
+        
         #region Game States
 
         public void StartGame()
@@ -192,6 +240,13 @@ namespace GameManaging
 
             if (!_playerAlreadyEnded.Add(playerId)) return;
 
+            if (_currentRank == 1)
+            {
+                _timeOutTimer.Value = _timeOutWhenFirstPassLine;
+            }
+            
+            _audioSource.PlayOneShot(_playerFinishClip);
+            
             InvokeEvent(new AddPlayerScore_EVENT
             {
                 PlayerId = playerId,
@@ -223,7 +278,6 @@ namespace GameManaging
 
         private void CheckEndGame(int previousValue, int newValue)
         {
-            ABPrint.Print("update round value", ABColor.White);
             _roundText.text = "Round : " + newValue + "/" + _numberOfRound;
             
             if (newValue > _numberOfRound)
@@ -237,6 +291,11 @@ namespace GameManaging
             OnEndGame?.Invoke();
             
             _endGameUI.SetActive(true);
+            
+            _audioSource.PlayOneShot(_gameOverClip);
+            
+            Cursor.visible = true;
+            Cursor.lockState = CursorLockMode.None;
 
             foreach (var o in _objectToDesactivateWhenEnd)
             {
@@ -294,13 +353,39 @@ namespace GameManaging
             FinishRankElement instanceUI = Instantiate(_uiRankElement, _uiRankParent);
             instanceUI.Setup(rank, time, playerName.Value);
         }
-
+        
+        
         private bool IsAllPlayerAreFinished()
         {
             return _currentRank > NetworkManager.Singleton.ConnectedClients.Count;
         }
 
         #endregion
+        
+        #region Timeout
+        
+        private void UpdateTimeoutTimer(float previousValue, float newValue)
+        {
+            if(!_isGameStarted.Value) return;
+            
+            _timeoutText.gameObject.SetActive(newValue > 0);
+            _timeoutText.text = "End of the round in " + newValue.ToString("F1");
+
+            if (newValue <= _timeOutWhenFirstPassLine / 2 && !_timeoutSoundComingAlreadyCalled && newValue >= 0)
+            {
+                _timeoutSoundComingAlreadyCalled = true;
+                _audioSource.PlayOneShot(_timeoutComingClip);
+            }
+
+            if (newValue < 0)
+            {
+                _timeoutSoundComingAlreadyCalled = false;
+            }
+        }
+        
+        #endregion
+        
+        #region End Game UI Button
 
         public void Quit()
         {
@@ -313,5 +398,6 @@ namespace GameManaging
             NetworkManager.Singleton.Shutdown();
             SceneManager.LoadScene("Lobby");
         }
+        #endregion
     }
 }

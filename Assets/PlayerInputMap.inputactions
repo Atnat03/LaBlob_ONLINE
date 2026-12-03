@@ -3,7 +3,7 @@
     "name": "PlayerInputMap",
     "maps": [
         {
-            "name": "Ingame",
+            "name": "InGame",
             "id": "0ffbfd33-aa4b-4bd0-98eb-d2331b5e736c",
             "actions": [
                 {
@@ -30,6 +30,16 @@
                     "name": "Dash",
                     "type": "Button",
                     "id": "7e4f781f-eff5-423c-9e8b-6e266d4dcbf6",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Pause",
+                    "type": "Button",
+                    "id": "cae907ba-59e9-40cc-a2ae-dec71bb2a0cc",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -112,6 +122,17 @@
                     "processors": "",
                     "groups": ";ZQSD",
                     "action": "Dash",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "53fa7a82-da03-44fd-ae2d-97953f98986d",
+                    "path": "<Keyboard>/escape",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Pause",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
