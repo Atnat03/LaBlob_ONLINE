@@ -15,8 +15,11 @@ EditorBuildSettings:
     path: Assets/Scenes/MiniBoucle.unity
     guid: c77b22efc2a7ecf40b19ccb924fcc53c
   - enabled: 1
-    path: Assets/Scenes/LD.unity
+    path: Assets/Scenes/LD1.unity
     guid: a2539f13134d8f8458fbd271d3f72511
+  - enabled: 1
+    path: Assets/Scenes/LD2.unity
+    guid: e284b89175050574ca7afde4a4b98019
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
