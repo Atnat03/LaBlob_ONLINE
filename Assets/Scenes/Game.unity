@@ -130,6 +130,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!1 &248203208
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 248203209}
+  m_Layer: 0
+  m_Name: 'LD2_SpawnerPosition '
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &248203209
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 248203208}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -3.8470201, y: -0.31747, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &331582273 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6763633085450518420, guid: 839a83219325d794d899caafb60b38e3, type: 3}
@@ -664,6 +695,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9e83a41899f4d468af2a8238c2c4431, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManaging.ButtonSound
+--- !u!1 &972996580
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 972996581}
+  m_Layer: 0
+  m_Name: LD1_SpawnerPosition
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &972996581
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 972996580}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 13.44257, y: 8.23792, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!224 &1153471517 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 2871415032319297226, guid: 839a83219325d794d899caafb60b38e3, type: 3}
@@ -770,8 +832,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManaging.LDSpawner
   ShowTopMostFoldoutHeaderGroup: 1
   _ldList:
-  - LDPrefab: {fileID: 5001531340588830480, guid: 42b8f6a8ddad2a948aefc6b7379ecc7a, type: 3}
-    LDParent: {fileID: 1634249063}
+  - LDPrefab: {fileID: 1868371061439531807, guid: 7e5534de8dffddb428ae570e085dfeb9, type: 3}
+    LDParent: {fileID: 248203209}
   _gameManager: {fileID: 850216004}
 --- !u!1 &1672687368 stripped
 GameObject:
@@ -1186,3 +1248,5 @@ SceneRoots:
   - {fileID: 5214060928635305281}
   - {fileID: 850216003}
   - {fileID: 1634249063}
+  - {fileID: 972996581}
+  - {fileID: 248203209}
