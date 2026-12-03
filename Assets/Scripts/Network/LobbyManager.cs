@@ -87,5 +87,7 @@ namespace Network
 
             NetworkManager.Singleton.SceneManager.LoadScene(_gameSceneName, LoadSceneMode.Single);
         }
+
+        public void QuitGame() => Application.Quit();
     }
 }

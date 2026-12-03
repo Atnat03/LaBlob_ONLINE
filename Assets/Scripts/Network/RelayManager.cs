@@ -51,7 +51,7 @@ namespace Network
             {
                 await InitializeServices(); 
 
-                Allocation allocation = await RelayService.Instance.CreateAllocationAsync(3);
+                Allocation allocation = await RelayService.Instance.CreateAllocationAsync(11);
 
                 ABPrint.Print("[START CREATE GAME]", ABColor.Yellow);
                 
