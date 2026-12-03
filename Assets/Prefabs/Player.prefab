@@ -1795,7 +1795,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 2783283000
+  GlobalObjectIdHash: 2267636556
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -1923,7 +1923,7 @@ MonoBehaviour:
   landParticles: {fileID: 2370698065075050152}
   jumpDustParticles: {fileID: 1288355638984620433}
   audioSource: {fileID: 3027332847733755170}
-  walk: {fileID: 8300000, guid: b10f1b0b4a47d8a499caf2d4e7b83e7b, type: 3}
+  walk: {fileID: 8300000, guid: 11c07acd9d71cc844909ae13991fb01e, type: 3}
   jump: {fileID: 8300000, guid: ceca819bbe710cc4a8ef1bec09277fbc, type: 3}
   dash: {fileID: 8300000, guid: d13f30f4657433646a255a76b11a75da, type: 3}
   land: {fileID: 8300000, guid: c6ab3be02635478449d6cf28d7dd8751, type: 3}
