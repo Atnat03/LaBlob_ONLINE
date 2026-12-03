@@ -201,7 +201,7 @@ public class PlayerController : NetworkBusListener
         animator.SetFloat("verticalSpeed", data.verticalSpeed);
         animator.SetBool("isFalling" , data.isFalling);
         animator.SetBool("slidingOnWall" , data.slidingOnWall);
-        animator.SetBool("Grounded" , data.Grounded);
+        animator.SetBool("Gounded" , data.Grounded);
 
         Vector3 modelScale = modelTransform.localScale;
         modelScale.x *= modelTransform.localScale.x * data.horizontalInput >= 0 ? 1f : -1f;
