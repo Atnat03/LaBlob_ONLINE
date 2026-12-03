@@ -74,6 +74,7 @@ namespace GameManaging
         private bool _timeoutSoundComingAlreadyCalled = false;
         
         public Action OnEndGame;
+        public Action OnLoadNewLD;
         
         public override void OnNetworkSpawn()
         {
@@ -194,7 +195,10 @@ namespace GameManaging
         {
             if (!IsServer) return;
 
+            OnLoadNewLD?.Invoke();
+            
             _lastPlayedSecond = -1;
+            
             if (NetworkManager.Singleton.ConnectedClients.Count > 1)
             {
                 _cooldownTimer.Value = _secondeForCooldownBeforeStartTheGame;
@@ -203,6 +207,7 @@ namespace GameManaging
             {
                 _isGameStarted.Value = true;
             }
+            
 
             _currentRound.Value = 1;
             
@@ -264,6 +269,8 @@ namespace GameManaging
         private void NextRound()
         {
             _currentRound.Value++;
+            
+            OnLoadNewLD?.Invoke();
             
             PlayTimeoutSoundRpc();
             

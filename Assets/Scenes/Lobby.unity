@@ -353,7 +353,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 790311282}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &596464403
@@ -723,7 +724,7 @@ RectTransform:
   - {fileID: 596464404}
   - {fileID: 1001602672}
   - {fileID: 1562232010}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 437421872}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -1655,7 +1656,7 @@ MonoBehaviour:
     Prefabs:
       NetworkPrefabsLists:
       - {fileID: 11400000, guid: a8cff8b2fd076734b9034dfc912f3a40, type: 2}
-    TickRate: 60
+    TickRate: 50
     ClientConnectionBufferTimeout: 10
     ConnectionApproval: 0
     ConnectionData: 
@@ -1922,5 +1923,4 @@ SceneRoots:
   - {fileID: 2003078653}
   - {fileID: 1633263144}
   - {fileID: 1512306748}
-  - {fileID: 790311282}
   - {fileID: 437421872}

@@ -7,8 +7,13 @@ namespace GameManaging
 {
     public class FinishLine : NetworkBusListener
     {
-        [SerializeField] private GameManager _gameManager;
+        private GameManager _gameManager;
 
+        public void SetGameManager(GameManager gameManager)
+        {
+            _gameManager = gameManager;
+        }
+        
         public void OnTriggerEnter2D(Collider2D other)
         {
             if (!other.TryGetComponent(out PlayerController pc))
