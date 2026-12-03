@@ -10,7 +10,17 @@ public class Bumper : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            other.GetComponent<Rigidbody2D>().AddForce(transform.up * force, ForceMode2D.Impulse);
+           
+            other.GetComponent<PlayerController>().stateMachine.ChangeState(PlayerController.PlayerStates.Idle);
+            
+            
+            Rigidbody2D rb = other.GetComponent<Rigidbody2D>();
+            
+            rb.linearVelocityY = 0;
+            rb.AddForce(transform.up * force, ForceMode2D.Impulse);
+            
+            
+            
         }
     }
 }
