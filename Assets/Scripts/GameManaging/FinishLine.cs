@@ -19,11 +19,17 @@ namespace GameManaging
             if (!other.TryGetComponent(out PlayerController pc))
                 return;
 
-            if (!IsServer) return;
+            RequestEndRpc(pc.NetworkObject);
+        }
 
-            PlayerPersonalisation personalisation = pc.GetComponent<PlayerPersonalisation>();
+        [Rpc(SendTo.Server)]
+        private void RequestEndRpc(NetworkObjectReference pcr)
+        {
+            pcr.TryGet(out NetworkObject net);
+            
+            PlayerPersonalisation personalisation = net.GetComponent<PlayerPersonalisation>();
             _gameManager.PlayerPassTheLine(personalisation.OwnerClientId, personalisation.PlayerName);
-            pc.DesactivatedPlayerRpc();
+            net.GetComponent<PlayerController>().DesactivatedPlayerRpc();
         }
     }
 }

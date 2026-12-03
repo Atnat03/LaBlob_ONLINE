@@ -31,6 +31,7 @@ namespace GameManaging
         
         [Header("Starting game")] 
         [SerializeField] private GameObject _statingGameButton;
+        [SerializeField] private GameObject _textWaiting;
         private readonly NetworkVariable<bool> _isGameStarted = new NetworkVariable<bool>();
         
         [Header("CountDown")]
@@ -90,6 +91,7 @@ namespace GameManaging
             if (!IsServer)
             {
                 Destroy(_statingGameButton);
+                _textWaiting.SetActive(true);
             }
             else
             {
@@ -100,6 +102,11 @@ namespace GameManaging
 
         private void UpdateCooldown(float previousValue, float newValue)
         {
+            if (newValue > 0 && _textWaiting.activeSelf)
+            {
+                _textWaiting.SetActive(false);
+            }
+            
             _countDownText.gameObject.SetActive(newValue > 0);
 
             int currentSecond = Mathf.CeilToInt(newValue);
@@ -269,8 +276,6 @@ namespace GameManaging
         private void NextRound()
         {
             _currentRound.Value++;
-            
-            OnLoadNewLD?.Invoke();
             
             PlayTimeoutSoundRpc();
             
