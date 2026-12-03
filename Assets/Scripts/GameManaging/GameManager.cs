@@ -3,13 +3,10 @@ using System.Collections;
 using System.Collections.Generic;
 using Bus;
 using Controller;
-using MyPrint;
 using TMPro;
 using UI;
 using Unity.Collections;
 using Unity.Netcode;
-using Unity.Services.Lobbies;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -257,7 +254,6 @@ namespace GameManaging
 
         private void CheckEndGame(int previousValue, int newValue)
         {
-            ABPrint.Print("update round value", ABColor.White);
             _roundText.text = "Round : " + newValue + "/" + _numberOfRound;
             
             if (newValue > _numberOfRound)
@@ -271,6 +267,9 @@ namespace GameManaging
             OnEndGame?.Invoke();
             
             _endGameUI.SetActive(true);
+            
+            Cursor.visible = true;
+            Cursor.lockState = CursorLockMode.None;
 
             foreach (var o in _objectToDesactivateWhenEnd)
             {
@@ -345,7 +344,7 @@ namespace GameManaging
             _timeoutText.text = "End of the round in " + newValue.ToString("F1");
         }
         
-        #endregion        
+        #endregion
         
         #region End Game UI Button
 
