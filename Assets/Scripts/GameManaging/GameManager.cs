@@ -37,7 +37,6 @@ namespace GameManaging
         [SerializeField] private TextMeshProUGUI _countDownText;
         [SerializeField] private int _secondeForCooldownBeforeStartTheGame = 5;
         [SerializeField] private Color[] _cooldownTextColors;
-        [SerializeField] private AudioClip[] _cooldownSounds;
         private int _lastPlayedSecond = -1;
         private readonly NetworkVariable<float> _cooldownTimer = new NetworkVariable<float>();
         
@@ -65,6 +64,15 @@ namespace GameManaging
         [SerializeField] private GameObject _endGameUI;
         [SerializeField] private GameObject[] _objectToDesactivateWhenEnd;
 
+        [Header("Sound")] 
+        [SerializeField] private AudioSource _musiqueSource;
+        [SerializeField] private AudioClip[] _cooldownSounds;
+        [SerializeField] private AudioClip _gameOverClip;
+        [SerializeField] private AudioClip _playerFinishClip;
+        [SerializeField] private AudioClip _timeoutComingClip;
+        [SerializeField] private AudioClip _timeoutTriggerClip;
+        private bool _timeoutSoundComingAlreadyCalled = false;
+        
         public Action OnEndGame;
         
         public override void OnNetworkSpawn()
@@ -85,6 +93,7 @@ namespace GameManaging
             else
             {
                 _currentTimer.Value = 0;
+                _isGameStarted.Value = false;
             }
         }
 
@@ -104,7 +113,10 @@ namespace GameManaging
 
             if (currentSecond != _lastPlayedSecond)
             {
-                AudioClip clip = currentSecond == 0 ? _cooldownSounds[1] : _cooldownSounds[0];
+                int soundIndex = currentSecond == 0 ? 0 : _secondeForCooldownBeforeStartTheGame - currentSecond + 1;
+
+                AudioClip clip = _cooldownSounds[soundIndex];
+
                 _audioSource.PlayOneShot(clip);
 
                 _lastPlayedSecond = currentSecond;
@@ -115,6 +127,8 @@ namespace GameManaging
         {
             _timerText.transform.parent.gameObject.SetActive(newValue);
             InvokeEvent(new OnGameStateUpdate_EVENT { IsRunning = newValue, });
+
+            _musiqueSource.pitch = newValue ? 1f : 0.75f;
         }
 
         private void UpdateTimer(float previousValue, float newValue)
@@ -157,6 +171,8 @@ namespace GameManaging
 
         private void TimeOutForTheLastPlayers()
         {
+            PlayTimeoutSoundRpc();
+            
             foreach (KeyValuePair<ulong, NetworkClient> player in NetworkManager.Singleton.ConnectedClients)
             {
                 if (player.Value.PlayerObject.TryGetComponent(out PlayerController controller))
@@ -168,6 +184,12 @@ namespace GameManaging
             NextRound();
         }
 
+        [Rpc(SendTo.Everyone)]
+        private void PlayTimeoutSoundRpc()
+        {
+            _audioSource.PlayOneShot(_timeoutTriggerClip);
+        }
+        
         #region Game States
 
         public void StartGame()
@@ -223,6 +245,8 @@ namespace GameManaging
                 _timeOutTimer.Value = _timeOutWhenFirstPassLine;
             }
             
+            _audioSource.PlayOneShot(_playerFinishClip);
+            
             InvokeEvent(new AddPlayerScore_EVENT
             {
                 PlayerId = playerId,
@@ -267,6 +291,8 @@ namespace GameManaging
             OnEndGame?.Invoke();
             
             _endGameUI.SetActive(true);
+            
+            _audioSource.PlayOneShot(_gameOverClip);
             
             Cursor.visible = true;
             Cursor.lockState = CursorLockMode.None;
@@ -340,8 +366,21 @@ namespace GameManaging
         
         private void UpdateTimeoutTimer(float previousValue, float newValue)
         {
+            if(!_isGameStarted.Value) return;
+            
             _timeoutText.gameObject.SetActive(newValue > 0);
             _timeoutText.text = "End of the round in " + newValue.ToString("F1");
+
+            if (newValue <= _timeOutWhenFirstPassLine / 2 && !_timeoutSoundComingAlreadyCalled && newValue >= 0)
+            {
+                _timeoutSoundComingAlreadyCalled = true;
+                _audioSource.PlayOneShot(_timeoutComingClip);
+            }
+
+            if (newValue < 0)
+            {
+                _timeoutSoundComingAlreadyCalled = false;
+            }
         }
         
         #endregion
