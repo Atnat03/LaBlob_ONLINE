@@ -146,7 +146,6 @@ public class BackgroundPlayerBehaviour : MonoBehaviour
         });
         
         stateMachine.Update();
-        Debug.Log(stateMachine.currentState.iD);
     }
 
 
