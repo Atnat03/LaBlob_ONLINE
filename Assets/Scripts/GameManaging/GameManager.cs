@@ -91,6 +91,7 @@ namespace GameManaging
             if (!IsServer)
             {
                 Destroy(_statingGameButton);
+                _textWaiting.SetActive(true);
             }
             else
             {
