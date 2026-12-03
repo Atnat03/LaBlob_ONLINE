@@ -19,12 +19,14 @@ public class PlayerController : NetworkBehaviour
     [SerializeField] float groundDetectionDistance = .5f;
     [SerializeField] float inputDeadZone = 0.3f;
     [SerializeField] private float playerHeight;
-    
-    [Header("Movement")]
+
+    [Header("Movement")] 
+    [SerializeField] private float gravityAccentuation;
     [SerializeField] float moveSpeed;
     [SerializeField] float jumpForce;
     [SerializeField] private float airMoveSpeed;
     [SerializeField] private float maxAirSpeed;
+    [SerializeField] private float fastFallImpulse;
     [SerializeField] private float coyoteTime;
     [SerializeField] private float jumpBuffering;
     [SerializeField] private float wallDetectionDistance;
@@ -49,6 +51,7 @@ public class PlayerController : NetworkBehaviour
     
     public StateMachine<PlayerStates> stateMachine = new StateMachine<PlayerStates>();
     private float _horizontalInput;
+    private float _verticalInput;
     bool _grounded;
     RaycastHit2D _groundHit;
     private bool _jumpBuffered;
@@ -84,7 +87,8 @@ public class PlayerController : NetworkBehaviour
             PlayerStates.Falling,
             onEnter: OnEnterFalling,
             onUpdate: OnUpdateFalling,
-            onFixedUpdate: OnFixedUpdateFalling
+            onFixedUpdate: OnFixedUpdateFalling,
+            onExit: OnExitFalling
             ));
         
         stateMachine.Add(new State<PlayerStates>(
@@ -164,6 +168,10 @@ public class PlayerController : NetworkBehaviour
         _horizontalInput = 0;
         float rawInput = playerInput.actions["Move"].ReadValue<Vector2>().x;
         if(Mathf.Abs(rawInput) > 0.3f) _horizontalInput = rawInput;
+
+        _verticalInput = 0;
+        rawInput = playerInput.actions["Move"].ReadValue<Vector2>().y;
+        if(Mathf.Abs(rawInput) > 0.3f) _verticalInput = rawInput;
     }
     
     [Rpc(SendTo.Everyone)]
@@ -180,7 +188,7 @@ public class PlayerController : NetworkBehaviour
         modelTransform.localScale = modelScale;
     }
 
-    public struct AnimtorData : INetworkSerializable
+    private struct AnimtorData : INetworkSerializable
     {
         public float speed;
         public float verticalSpeed;
@@ -274,6 +282,8 @@ public class PlayerController : NetworkBehaviour
     #endregion
     
     #region Falling
+
+    private bool _fastFalled;
     void OnEnterFalling()
     {
         if(stateMachine.previousState.iD == PlayerStates.Walking) StartCoroutine(CoyoteTimeCoroutine());
@@ -290,6 +300,13 @@ public class PlayerController : NetworkBehaviour
         {
             stateMachine.ChangeState(PlayerStates.WallHooking);
         }
+
+        if (_verticalInput < 0 && !_fastFalled)
+        {
+            rb.linearVelocityY = 0f;
+            rb.AddForce( - Vector2.up * fastFallImpulse , ForceMode2D.Impulse);
+            _fastFalled = true;
+        }
     }
 
     void OnFixedUpdateFalling()
@@ -298,6 +315,12 @@ public class PlayerController : NetworkBehaviour
         {
             rb.AddForce(Vector2.right * (_horizontalInput * airMoveSpeed), ForceMode2D.Force);
         }
+        rb.AddForce(Vector2.down * gravityAccentuation, ForceMode2D.Force);
+    }
+
+    void OnExitFalling(State<PlayerStates> nextState)
+    {
+        _fastFalled = false;
     }
 
     IEnumerator CoyoteTimeCoroutine()
